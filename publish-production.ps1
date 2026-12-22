@@ -5,6 +5,15 @@ $sdk = Join-Path $root '.dotnet/dotnet.exe'
 if (!(Test-Path -LiteralPath $sdk)) { $sdk = 'dotnet' }
 $env:DOTNET_CLI_HOME = Join-Path $root '.dotnet-home'
 $env:NUGET_PACKAGES = Join-Path $root '.nuget'
+$sqlSettings = Join-Path $root 'artifacts/iis-sql.clixml'
+$sqlConnection = $null
+if (Test-Path -LiteralPath $sqlSettings) {
+    $storedConnection = Import-Clixml -LiteralPath $sqlSettings
+    if ($storedConnection -isnot [Security.SecureString] -or $storedConnection.Length -eq 0) {
+        throw 'The local IIS SQL configuration must contain a non-empty secure string.'
+    }
+    $sqlConnection = [Net.NetworkCredential]::new('', $storedConnection).Password
+}
 $target = [IO.Path]::GetFullPath((Join-Path $root $Output))
 if (!$target.StartsWith(([IO.Path]::GetFullPath($root).TrimEnd('\')+'\'), [StringComparison]::OrdinalIgnoreCase)) { throw 'Output must be inside workspace.' }
 if (Test-Path -LiteralPath $target) { throw 'Use a new output directory; existing packages are preserved.' }
@@ -28,6 +37,12 @@ $variable = $web.CreateElement('environmentVariable')
 $variable.SetAttribute('name','ASPNETCORE_ENVIRONMENT'); $variable.SetAttribute('value','Production')
 $variables.AppendChild($variable) | Out-Null; $asp.AppendChild($variables) | Out-Null
 $web.Save((Join-Path $app 'web.config'))
+if ($sqlConnection) {
+    $productionSettings = Join-Path $app 'appsettings.Production.json'
+    $settings = Get-Content -LiteralPath $productionSettings -Raw | ConvertFrom-Json
+    $settings.ConnectionStrings.Default = $sqlConnection
+    $settings | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $productionSettings -Encoding utf8
+}
 Copy-Item -LiteralPath (Join-Path $root 'deployment/PRODUCTION-IT.md') -Destination $target
 $forbidden = Get-ChildItem -LiteralPath $app -Recurse -File | Where-Object { $_.Name -match '(?i)(^lab\.|launch|\.pdb$|\.db$|\.sqlite$|testhost|DaftarMan.Tests)' -or $_.FullName -match '[\\/]App_Data[\\/]' }
 if ($forbidden) { throw ('Unexpected release files: '+($forbidden.FullName -join ', ')) }
