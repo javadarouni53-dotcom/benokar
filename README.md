@@ -18,7 +18,7 @@
 تست‌های منطقی در DaftarMan.Tests و آزمون‌های مرورگر و API در scripts/office-*.cjs هستند. فقط با دیتابیس آزمایشی مستقل و حساب‌های تست اجرا شوند. نسخهٔ واقعی بدون تغییر رمز حساب‌ها به‌روز می‌شود. آزمایش اتصال به SQL Server سازمان و نصب IIS هنوز انجام نشده است.
 
 ---
-نسخهٔ اولیهٔ چندکاربره با ASP.NET Core MVC روی .NET 10. پایگاه دادهٔ آزمایشی SQLite و پایگاه دادهٔ استقرار سازمانی SQL Server است.
+نسخهٔ اولیهٔ چندکاربره با ASP.NET Core MVC روی .NET 9. پایگاه دادهٔ آزمایشی SQLite و پایگاه دادهٔ استقرار سازمانی SQL Server است.
 
 ## اجرا روی همین سیستم
 
@@ -46,12 +46,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 ## استقرار SQL Server و IIS
 
-۱. SDK دات‌نت ۱۰ روی ماشین توسعه و Hosting Bundle دات‌نت ۱۰ روی IIS نیاز است. SQL Server و دیتابیس خالی را IT ایجاد کند.
+۱. SDK دات‌نت ۹ روی ماشین توسعه و Hosting Bundle دات‌نت ۹ روی IIS نیاز است. SQL Server و دیتابیس خالی را IT ایجاد کند.
 
 ۲. فایل آمادهٔ `deployment/initial-schema.sql` را برای ساخت اولیه استفاده کنید؛ یا پس از ساخت پروژه، SQL را بدون اتصال به سرور تولید کنید:
 
 ```powershell
-.\.dotnet\dotnet.exe run --project .\DaftarMan --no-build --no-restore -- --schema --Database:Provider SqlServer --ConnectionStrings:Default "Server=localhost;Database=DaftarMan;Integrated Security=True;TrustServerCertificate=False" > initial-schema.sql
+dotnet run --project .\DaftarMan --no-build --no-restore -- --schema --Database:Provider SqlServer --ConnectionStrings:Default "Server=localhost;Database=DaftarMan;Integrated Security=True;TrustServerCertificate=False" > initial-schema.sql
 ```
 
 فایل را IT فقط روی دیتابیس خالی اجرا کند. `EnsureCreated` فقط برای شروع آزمایش محلی است و ابزار ارتقای ساختار دیتابیس نیست. در محیط اصلی `Database:Initialize=false` بماند. برای تغییر ساختار بعدی اسکریپت ارتقای نسخه، نسخهٔ پشتیبان و آزمون روی staging لازم است؛ دیتابیس هرگز حذف یا دوباره ساخته نشود.
@@ -78,8 +78,8 @@ Bootstrap__Password=YOUR_STRONG_INITIAL_PASSWORD
 ## بررسی صحت
 
 ```powershell
-.\.dotnet\dotnet.exe build .\DaftarMan\DaftarMan.csproj
-.\.dotnet\dotnet.exe run --project .\DaftarMan.Tests
+dotnet build .\DaftarMan\DaftarMan.csproj
+dotnet run --project .\DaftarMan.Tests
 ```
 
 آزمون‌ها زنجیرهٔ ارجاع و برگشت، تأیید نهایی، محرمانگی، مجوز اقدام، تاریخ شمسی و کنترل هم‌زمانی را روی دیتابیس SQLite بررسی می‌کنند. SQL Server نیازمند تست اتصال روی زیرساخت IT است.
@@ -106,7 +106,7 @@ Bootstrap__Password=YOUR_STRONG_INITIAL_PASSWORD
 
 انتشار ابتدا در پوشهٔ staging ساخته می‌شود. در صورت شکست ساخت، release قبلی دست‌نخورده باقی می‌ماند. اگر نسخهٔ قبلی در حال اجرا باشد، آن را متوقف کنید و دوباره publish.cmd را اجرا کنید. نسخهٔ قبلی در پوشهٔ `.previous-...` نگهداری می‌شود؛ App_Data موجود به نسخهٔ جدید منتقل می‌شود. ZIP تازه در artifacts قرار می‌گیرد و داده‌ها، کلیدهای ورود و پیوست‌های کاربران را شامل نمی‌شود.
 
-برای اجرای محلی بستهٔ ساخته‌شده، `artifacts\release\launch-local.cmd` را باز کنید. این مسیر از SQLite استفاده می‌کند و فقط برای دیتابیس جدید رمز اولیهٔ مدیر را می‌پرسد. به ASP.NET Core Runtime 10 نیاز دارد؛ در همین workspace از runtime همراه پروژه استفاده می‌شود. پنجره را باز نگه دارید و آدرس http://localhost:5080 را باز کنید. گزارش اجرای محلی در `App_Data\logs` ذخیره می‌شود. مسیر دیتابیس و کلیدهای ورود به پوشهٔ خود برنامه متصل است و به پوشهٔ جاری ترمینال بستگی ندارد.
+برای اجرای محلی بستهٔ ساخته‌شده، `artifacts\release\launch-local.cmd` را باز کنید. این مسیر از SQLite استفاده می‌کند و فقط برای دیتابیس جدید رمز اولیهٔ مدیر را می‌پرسد. به ASP.NET Core Runtime 9 نیاز دارد. اجراکننده ابتدا در پوشهٔ محلی پروژه و سپس در نصب سیستمی دنبال این نسخه می‌گردد. پنجره را باز نگه دارید و آدرس http://localhost:5080 را باز کنید. گزارش اجرای محلی در `App_Data\logs` ذخیره می‌شود. مسیر دیتابیس و کلیدهای ورود به پوشهٔ خود برنامه متصل است و به پوشهٔ جاری ترمینال بستگی ندارد.
 
 برای استفاده از داده‌های فعلی، پوشهٔ App_Data همان نصب را نگه دارید. اجرای محلی یک بسته در پوشهٔ تازه، دیتابیس تازه‌ای ایجاد می‌کند. نصب IIS همچنان از تنظیمات Production و SQL Server سازمان استفاده می‌کند؛ فایل launch-local برای اجرای محلی است.
 

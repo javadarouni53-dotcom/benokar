@@ -7,10 +7,10 @@ $runtime=$null
 foreach($candidate in $runtimeCandidates){
  if((Test-Path -LiteralPath $candidate) -or (Get-Command $candidate -ErrorAction SilentlyContinue)){
   $available=& $candidate --list-runtimes 2>$null
-  if($available -match 'Microsoft.AspNetCore.App 10\.'){$runtime=$candidate;break}
+  if($available -match 'Microsoft.AspNetCore.App 9\.'){$runtime=$candidate;break}
  }
 }
-if(!$runtime){throw 'ASP.NET Core Runtime 10 is required. Install it, then run launch-local.cmd again.'}
+if(!$runtime){throw 'ASP.NET Core Runtime 9 is required. Install it, then run launch-local.cmd again.'}
 $env:ASPNETCORE_ENVIRONMENT='Development'
 $env:DOTNET_ENVIRONMENT='Development'
 $env:Database__Provider='Sqlite'

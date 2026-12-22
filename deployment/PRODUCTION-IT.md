@@ -4,7 +4,7 @@
 
 ## ترتیب نصب
 
-۱. روی سرور Windows، IIS و ASP.NET Core Hosting Bundle سازگار با .NET 10 نصب شود. خروجی framework-dependent است و runtime روی سرور لازم است. سایت فقط با HTTPS و گواهی معتبر در دسترس باشد.
+۱. روی سرور Windows، IIS و ASP.NET Core Hosting Bundle سازگار با .NET 9 نصب شود. خروجی framework-dependent است و runtime روی سرور لازم است. سایت فقط با HTTPS و گواهی معتبر در دسترس باشد.
 ۲. DBA یک دیتابیس خالی به نام DaftarMan با پشتیبانی Unicode ایجاد کند. فایل database/01-create-empty-database-schema.sql در SSMS روی همان دیتابیس خالی اجرا شود. این فایل اسکریپت ارتقای دیتابیس موجود نیست و نباید روی دیتابیس دارای داده اجرا شود. اسکریپت قدیمی initial-schema.sql را جایگزین این فایل نکنید.
 ۳. فقط محتوای پوشه app در مسیر سایت IIS کپی شود. App Pool اختصاصی با No Managed Code و هویت ثابت ساخته شود. web.config محیط Production را تعیین می‌کند. هویت اجرای برنامه به خواندن/نوشتن داده و ایجاد نقش/حساب دسترسی داشته باشد؛ مجوز ساخت/حذف جداول برای برنامه لازم نیست.
 ۴. فایل app/appsettings.Production.json را ویرایش کنید:
