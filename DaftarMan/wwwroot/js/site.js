@@ -1,0 +1,1 @@
+document.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => { setTimeout(() => { if (!event.defaultPrevented) form.querySelectorAll('button').forEach(b => b.disabled = true); }, 0); }));

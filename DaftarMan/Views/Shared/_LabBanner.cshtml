@@ -1,0 +1,5 @@
+@inject AcceptanceLabMode LabMode
+@if(LabMode.Enabled) {
+<section class="lab-banner @(User.Identity?.IsAuthenticated==true?"":"lab-anonymous")" aria-label="محیط آزمایشی"><b>محیط آزمایش محلی · داده‌ها ساختگی‌اند</b><span>نقش فعلی: @(User.Identity?.IsAuthenticated==true?AcceptanceLab.People.FirstOrDefault(x=>x.Username==User.Identity.Name)?.Name??User.Identity.Name:"هنوز انتخاب نشده")</span><a href="/Lab">راهنمای آزمایش و چک‌لیست</a>
+@foreach(var p in AcceptanceLab.People) { <form asp-controller="Lab" asp-action="Switch" method="post"><input type="hidden" name="destination" value="@Context.Request.Path@Context.Request.QueryString"/><input type="hidden" name="personId" value="@p.Id"/><button class="@(p.Username==User.Identity?.Name?"primary":"secondary")" aria-pressed="@(p.Username==User.Identity?.Name?"true":"false")">@p.Name</button></form> }</section>
+}

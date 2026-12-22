@@ -1,0 +1,4 @@
+@model DaftarMan.Controllers.LoginInput
+@{ ViewData["Title"] = "ورود"; }
+<div class="login-card"><div class="eyebrow">DAFTAR / WORKSPACE</div><h1>به دفتر من خوش آمدید</h1><p class="muted">کارها، همکاران و تصمیم‌ها؛ در یک فضای مشترک.</p>
+<form method="post" asp-action="Login"><div asp-validation-summary="All" class="validation"></div><label>نام کاربری<input asp-for="Username" autocomplete="username" dir="ltr" required /></label><label>رمز عبور<input asp-for="Password" type="password" autocomplete="current-password" dir="ltr" required /></label><button class="primary full">ورود به دفتر</button></form><small class="muted">حساب شما توسط مدیر سامانه ایجاد می‌شود.</small></div>

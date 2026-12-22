@@ -1,0 +1,51 @@
+@model DaftarMan.Controllers.CalendarPage
+@using System.Globalization
+@using System.Text.Json
+@{
+ ViewData["Title"]="تقویم و رویدادها"; var p=new PersianCalendar();var y=p.GetYear(Model.First);var m=p.GetMonth(Model.First);
+ var prev=p.AddMonths(Model.First,-1);var next=p.AddMonths(Model.First,1);
+ string Url(DateTime d)=>UrlHelper(d);
+ string UrlHelper(DateTime d)=>$"/Calendar?year={p.GetYear(d)}&month={p.GetMonth(d)}&mode={Uri.EscapeDataString(Model.Mode)}&filter={Uri.EscapeDataString(Model.Filter)}&q={Uri.EscapeDataString(Model.Query)}";
+}
+<div class="page-heading"><div><span class="eyebrow">برنامه‌ریزی روزها، کنار هم</span><h1>تقویم و رویدادها</h1><span class="muted">زمان جلسات، قرارها و برنامه‌های دفتر در یک نگاه</span></div><button class="primary" data-new-date="@Persian.Date(Persian.Today)">＋ رویداد جدید</button></div>
+<div class="calendar-toolbar panel">
+ <div class="calendar-nav"><a class="secondary" href="@Url(prev)" aria-label="ماه قبل">→</a><h2>@OfficeCalendar.Months[m-1] @OfficeCalendar.Digits(y)</h2><a class="secondary" href="@Url(next)" aria-label="ماه بعد">←</a><a class="secondary" href="/Calendar">امروز</a></div>
+ <form method="get" class="calendar-filters"><label>سال<input name="year" value="@y" type="number" min="1300" max="1599" /></label><label>ماه<select name="month">@for(var i=1;i<=12;i++){<option value="@i" selected="@(i==m)">@OfficeCalendar.Months[i-1]</option>}</select></label><label>نمایش<select name="mode"><option value="month" selected="@(Model.Mode!="agenda")">ماهانه</option><option value="agenda" selected="@(Model.Mode=="agenda")">فهرست برنامه‌ها</option></select></label><label>رویدادها<select name="filter"><option value="all" selected="@(Model.Filter=="all")">همه</option><option value="mine" selected="@(Model.Filter=="mine")">رویدادهای من</option><option value="shared" selected="@(Model.Filter=="shared")">مشترک</option><option value="pending" selected="@(Model.Filter=="pending")">انجام‌نشده</option></select></label><label>جست‌وجو<input name="q" value="@Model.Query" placeholder="عنوان، مکان یا توضیحات" maxlength="200" /></label><button class="secondary">نمایش</button></form>
+ <div class="calendar-legend"><span>● امروز</span><span class="holiday-text">● جمعه و تعطیل</span><span>◇ شخصی</span><span>✓ انجام‌شده</span><a href="/Calendar/Export">دریافت تقویم ICS</a><button type="button" class="secondary" id="calendar-print">چاپ</button></div>
+</div>
+@if(y!=1405){<div class="notice">برای این سال تعطیلات ثابت شمسی و جمعه‌ها نمایش داده می‌شوند؛ تعطیلات متغیر قمری هنوز ثبت نشده‌اند. تاریخ قمری دارای ≈ تقریبی است.</div>}
+@if(Model.Mode!="agenda"){
+<div class="calendar-scroll"><div class="calendar-grid">
+ @foreach(var day in new[]{"شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"}){<div class="calendar-weekday @(day=="جمعه"?"holiday-text":"")">@day</div>}
+ @for(var i=0;i<Model.Days;i++){
+  var d=Model.GridStart.AddDays(i);var holiday=OfficeCalendar.Holiday(d);var events=Model.Events.Where(e=>e.Start<d.AddDays(1)&&(e.AllDay?e.End.Date>=d:e.End>d)).ToList();
+  <section class="calendar-day @(p.GetMonth(d)!=m?"outside":"") @(holiday!=""?"holiday":"") @(d==Persian.Today?"is-today":"")">
+   <button class="day-number" data-new-date="@Persian.Date(d)" aria-label="افزودن رویداد در @OfficeCalendar.Digits(Persian.Date(d))"><strong>@OfficeCalendar.Digits(p.GetDayOfMonth(d))</strong><span>＋</span></button>
+   <div class="other-dates"><small dir="ltr" title="میلادی">@d.ToString("dd MMM",CultureInfo.InvariantCulture)</small><small title="قمری">@OfficeCalendar.Lunar(d)</small></div>
+   @if(holiday!=""){<div class="holiday-label">@holiday</div>}
+   @foreach(var e in events){<button class="calendar-event color-@e.Color @(e.Completed?"done":"")" data-event-id="@e.Id"><span>@(e.AllDay?"تمام روز":OfficeCalendar.Digits(e.Start.ToString("HH:mm")))</span> @e.Title @(e.IsPrivate?"◇":"") @(e.Completed?"✓":"")</button>}
+  </section>
+ }
+</div></div>
+}else{
+ <div class="panel calendar-agenda"><h2>برنامه‌های @OfficeCalendar.Months[m-1]</h2>
+ @foreach(var e in Model.Events.Where(e=>e.Start<p.AddMonths(Model.First,1)&&(e.AllDay?e.End>=Model.First:e.End>Model.First))){<button class="agenda-event calendar-event color-@e.Color @(e.Completed?"done":"")" data-event-id="@e.Id"><b>@e.Title @(e.IsPrivate?"◇":"") @(e.Completed?"✓":"")</b><span>@OfficeCalendar.Digits(Persian.Date(e.Start)) — @OfficeCalendar.Digits(Persian.Date(e.End)) · @(e.AllDay?"تمام روز":OfficeCalendar.Digits(e.Start.ToString("HH:mm")+" تا "+e.End.ToString("HH:mm"))) · @e.Location</span></button>}
+ @if(!Model.Events.Any()){<p class="empty">رویدادی پیدا نشد. روز دلخواه خود را انتخاب کنید و اولین برنامه را بسازید.</p>}
+ </div>
+}
+<p class="footnote">ساعت‌ها به وقت تهران هستند. رویداد شخصی فقط برای سازنده قابل مشاهده است. اعداد درشت: شمسی · اعداد کوچک لاتین: میلادی · تاریخ کوچک فارسی: قمری.</p>
+<dialog id="event-dialog" class="event-dialog"><div class="toolbar"><h2 id="event-heading">رویداد جدید</h2><button type="button" class="secondary" id="close-event" aria-label="بستن">✕</button></div>
+<p id="event-owner" class="muted"></p>
+<form asp-action="Save" asp-controller="Calendar" method="post" id="event-form">
+<input type="hidden" name="Id" value="0" /><input type="hidden" name="Version" value="0" />
+<label>عنوان رویداد<input name="Title" required maxlength="200" /></label>
+<div class="form-grid"><label>شروع (شمسی)<input name="StartDate" required placeholder="۱۴۰۵/۰۷/۲۱" dir="ltr" /></label><label>پایان (شمسی)<input name="EndDate" required placeholder="۱۴۰۵/۰۷/۲۱" dir="ltr" /></label><label>ساعت شروع<input name="StartTime" type="time" value="09:00" required /></label><label>ساعت پایان<input name="EndTime" type="time" value="10:00" required /></label></div>
+<label class="checkbox"><input type="checkbox" name="AllDay" value="true" /> تمام روز</label>
+<label>مکان یا لینک جلسه<input name="Location" maxlength="300" /></label><label>توضیحات<textarea name="Description" maxlength="4000" rows="3"></textarea></label>
+<div class="form-grid"><label>رنگ<select name="Color"><option value="green">سبز · برنامه</option><option value="blue">آبی · جلسه</option><option value="purple">بنفش · یادآوری</option><option value="orange">نارنجی · مهم</option><option value="rose">صورتی · شخصی</option></select></label><div><label class="checkbox"><input name="IsPrivate" type="checkbox" value="true" /> رویداد شخصی</label><label class="checkbox"><input name="Completed" type="checkbox" value="true" /> انجام شده</label></div></div>
+<button class="primary" id="save-event">ذخیره رویداد</button>
+</form>
+<form asp-action="Delete" asp-controller="Calendar" method="post" id="delete-event" hidden><input type="hidden" name="id" /><input type="hidden" name="version" /><button class="danger">حذف رویداد</button></form>
+</dialog>
+<script type="application/json" id="calendar-events">@Html.Raw(JsonSerializer.Serialize(Model.Events.Select(e=>new { e.Id,e.Title,e.Description,e.Location,e.Color,e.AllDay,e.IsPrivate,e.Completed,e.Version,StartDate=Persian.Date(e.Start),EndDate=Persian.Date(e.End),StartTime=e.Start.ToString("HH:mm"),EndTime=e.End.ToString("HH:mm"),Owner=Model.People.GetValueOrDefault(e.OwnerId,"همکار"),CanEdit=e.OwnerId==Model.UserId||(!e.IsPrivate&&Model.Admin) })))</script>
+<script src="~/js/calendar.js" asp-append-version="true" defer></script>

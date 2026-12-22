@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>دفتر من - نسخه 10</title>
+<style>
+:root{
+ --bg:#f4f6fa;--card:#fff;--text:#18202a;--muted:#74808f;--line:#e3e8ef;
+ --accent:#2f6fed;--accent2:#eef4ff;--danger:#d84b4b;--warn:#c78b1e;--ok:#2f8b63;--purple:#7650b4
+}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:920px;margin:auto;min-height:100vh;padding-bottom:84px}
+.header{position:sticky;top:0;z-index:30;background:rgba(244,246,250,.98);padding:9px 11px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}.clock{font-size:23px;font-weight:900}.dates{font-size:10px;color:var(--muted);line-height:1.65}.dates .main{font-size:13px;font-weight:800;color:var(--text)}
+.brand{text-align:left}.brand b{display:block}.brand .meta{font-size:9px;color:var(--muted)}
+.add-wrap{position:relative;margin-top:7px}.add-main{width:100%;border:none;border-radius:11px;background:var(--accent);color:#fff;padding:9px;font-weight:900}
+.add-menu{display:none;position:absolute;right:0;left:0;top:45px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 28px rgba(0,0,0,.12);padding:6px;z-index:60}.add-menu.show{display:block}
+.add-menu button{display:block;width:100%;border:none;background:#fff;text-align:right;padding:10px;border-radius:9px;font-weight:800}.add-menu button:hover{background:var(--accent2)}
+.content{padding:10px}.view{display:none}.view.active{display:block}
+.section{margin-bottom:13px}.sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.sec-head h3{margin:0;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:7px}.card.clickable{cursor:pointer}.row{display:flex;gap:8px;align-items:flex-start}.grow{flex:1;min-width:0}.title{font-weight:800}.meta{font-size:10px;color:var(--muted);line-height:1.75;margin-top:3px}
+.pill{display:inline-block;border-radius:999px;padding:2px 7px;font-size:9px;margin-left:3px;background:#eff2f6}.pill.blue{background:var(--accent2);color:var(--accent)}.pill.red{background:#fff0f0;color:var(--danger)}.pill.warn{background:#fff7e7;color:#8c650e}.pill.green{background:#eaf7f0;color:var(--ok)}.pill.purple{background:#f3edff;color:var(--purple)}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--accent);flex:0 0 auto}.dot.warn{background:var(--warn)}.dot.danger{background:var(--danger)}.dot.ok{background:var(--ok)}
+.empty{text-align:center;color:var(--muted);padding:15px;background:#fff;border:1px dashed #cbd3dd;border-radius:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40}.nav-in{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}.nav button{border:none;background:none;padding:7px 1px;color:var(--muted);font-size:8px}.nav button.active{color:var(--accent);font-weight:900}.icon{font-size:17px;display:block;margin-bottom:2px}
+input,textarea,select{width:100%;border:1px solid #d8e0e8;border-radius:10px;padding:9px;background:#fff}textarea{min-height:90px;resize:vertical}.label{font-size:10px;color:var(--muted);margin-bottom:4px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.save{width:100%;border:none;background:var(--accent);color:#fff;padding:11px;border-radius:10px;font-weight:900;margin-top:9px}.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:flex-end;justify-content:center;z-index:100}.modal.show{display:flex}.sheet{width:min(920px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:13px}.sheet-head{position:sticky;top:-13px;background:#fff;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:4px 0 8px}.close{border:none;background:#eef1f4;border-radius:50%;width:34px;height:34px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 8px;font-size:9px;font-weight:800}.actions .danger{color:var(--danger);border-color:#efcaca}.actions .ok{color:var(--ok);border-color:#bcdcca}
+.help{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:10px;color:var(--muted);line-height:1.8}
+.multi{border:1px solid #d8e0e8;border-radius:10px;padding:6px;max-height:160px;overflow:auto}.multi label{display:flex;gap:7px;align-items:center;padding:6px}.multi input{width:auto}
+.mini-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:5px;align-items:center;margin-bottom:6px}.mini-row.one{grid-template-columns:1fr 32px}.remove{border:none;background:#fff0f0;color:var(--danger);border-radius:8px;width:32px;height:32px}
+.voice-row{display:flex;gap:5px;align-items:flex-start}.voice-row textarea{flex:1}.mic{width:42px;height:42px;border:none;border-radius:10px;background:var(--accent2);color:var(--accent);font-size:18px}
+.attach{display:flex;align-items:center;gap:7px;justify-content:space-between;border:1px solid var(--line);border-radius:9px;padding:7px;margin-top:5px;font-size:10px}.attach-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.check-row{display:grid;grid-template-columns:28px 1fr 32px;gap:6px;align-items:center;margin-bottom:5px}.check-row input[type=checkbox]{width:18px;height:18px}.progress{height:6px;background:#edf1f5;border-radius:999px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:var(--ok)}
+/* Dashboard = filtered list */
+.dash-toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px}.dash-chips{display:flex;gap:5px;overflow:auto;padding-bottom:3px}.dash-chips button{white-space:nowrap;border:none;background:#edf1f5;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:800}.dash-chips button.active{background:var(--accent);color:#fff}
+.dash-search{margin-top:6px}.dash-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.dash-summary b{font-size:14px}.dash-summary span{font-size:10px;color:var(--muted)}
+/* Filters */
+.filter-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px}.filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.filter-grid select{font-size:10px;padding:8px}.filter-actions{margin-top:6px}
+/* calendar */
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.calendar-head button{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:31px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal{background:#fff;border:1px solid var(--line);border-radius:7px;min-height:55px;padding:2px;position:relative;cursor:pointer}.cal.head{min-height:auto;border:none;background:none;text-align:center;color:var(--muted);font-size:9px;font-weight:800}.cal.blank{opacity:.2}.cal.today{outline:2px solid var(--accent);background:#f4f7ff}.cal.selected{box-shadow:inset 0 0 0 2px var(--purple)}.cal.holiday .jd{color:var(--danger)}.gd{position:absolute;left:4px;top:3px;font-size:7px;color:#87919d}.jd{text-align:center;font-size:16px;font-weight:900;margin-top:13px}.hd{position:absolute;right:4px;bottom:3px;font-size:7px;color:#8a95a2}.markers{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;display:flex;gap:2px}.marker{width:4px;height:4px;border-radius:50%;background:var(--accent)}.marker.warn{background:var(--warn)}.marker.danger{background:var(--danger)}
+/* datepicker */
+.jp-head{display:flex;justify-content:space-between;align-items:center}.jp-head button{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:31px}.jp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:7px}.jp-week{text-align:center;color:var(--muted);font-size:9px}.jp-cell{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:38px;font-weight:800}.jp-cell.today{border-color:var(--accent);color:var(--accent)}.jp-cell.selected{background:var(--accent);color:#fff}.jp-cell.holiday{color:var(--danger)}
+.entity-row{display:grid;grid-template-columns:1fr 34px 34px;gap:6px;align-items:center;margin-bottom:6px}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.filter-grid{grid-template-columns:1fr 1fr}.nav button{font-size:7px}}
+
+/* ===== v7 ===== */
+:root{--user-font-scale:1}
+body{font-size:calc(14px * var(--user-font-scale))}
+.title{font-size:calc(14px * var(--user-font-scale))}
+.meta,.label,.pill{font-size:calc(10px * var(--user-font-scale))}
+.header-tools{display:flex;gap:5px;align-items:center}
+.head-icon{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:35px;height:34px;padding:0 7px;font-weight:900;color:var(--text)}
+.head-icon.exit{color:var(--danger)}
+.dashboard-filter-sticky{position:sticky;top:116px;z-index:22;background:var(--bg);padding:3px 0 7px}
+.dashboard-filter-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:8px;box-shadow:0 5px 16px rgba(20,35,55,.05)}
+.dashboard-filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.filter-tile{position:relative}
+.filter-tile span{position:absolute;right:9px;top:5px;font-size:8px;color:var(--muted);pointer-events:none;z-index:2}
+.filter-tile select{padding:18px 8px 7px;font-size:10px;font-weight:800;border-color:#e1e6ed;background:#fbfcfe}
+.dashboard-list-head{display:flex;justify-content:space-between;align-items:center;padding:3px 2px 7px}
+.dashboard-list-head b{font-size:13px}
+.dashboard-search{margin-top:6px}
+.priority-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+.base-tabs{display:flex;gap:5px;overflow:auto;margin-bottom:8px}.base-tabs button{border:none;border-radius:999px;padding:7px 10px;background:#edf1f5;white-space:nowrap;font-size:10px;font-weight:800}.base-tabs button.active{background:var(--accent);color:#fff}
+.base-pane{display:none}.base-pane.active{display:block}
+.base-row{display:grid;grid-template-columns:1fr 44px 34px;gap:5px;align-items:center;margin-bottom:6px}
+.base-row.priority{grid-template-columns:1fr 52px 44px 34px}
+.base-row input[type=color]{height:36px;padding:3px}
+.add-inline{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px}
+.section-label{font-weight:900;font-size:12px;margin:8px 0 6px}
+@media(max-width:620px){
+ .dashboard-filter-grid{grid-template-columns:1fr 1fr}
+ .dashboard-filter-sticky{top:114px}
+}
+
+
+/* ===== v8 usability fixes ===== */
+.dashboard-filter-sticky{top:111px;padding:2px 0 4px}
+.dashboard-filter-card{padding:6px;border-radius:12px;box-shadow:0 3px 10px rgba(20,35,55,.04)}
+.dashboard-filter-grid{gap:4px}
+.filter-tile span{right:7px;top:3px;font-size:7px}
+.filter-tile select{padding:14px 6px 5px;font-size:9px;border-radius:8px;min-height:39px}
+.dashboard-search-row{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;margin-top:5px}
+.dashboard-search{margin:0;padding:7px 8px;min-height:34px;font-size:10px}
+.clear-inline{padding:7px 9px!important;font-size:9px!important;white-space:nowrap;min-height:34px}
+.dashboard-list-head{padding:2px 2px 5px}
+.compact-card{padding:7px 9px;margin-bottom:5px;border-radius:11px;border-right:4px solid var(--item-color,#607d8b)}
+.compact-card .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(13px * var(--user-font-scale));line-height:1.35}
+.compact-meta{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden;margin-top:4px;white-space:nowrap;font-size:calc(9px * var(--user-font-scale));color:var(--muted)}
+.compact-meta .mini{border-radius:999px;padding:2px 6px;background:#f1f3f6;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.compact-meta .priority-mini{font-weight:800}
+.form-footer{position:sticky;bottom:-13px;background:#fff;border-top:1px solid var(--line);padding:9px 0 2px;margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:7px;z-index:4}
+.form-footer .save{margin:0}.project-save{min-height:42px}
+.cal-grid,.jp-grid{direction:rtl}
+.cal{min-height:50px}.jd{font-size:15px;margin-top:11px}.gd,.hd{font-size:7px}
+@media(max-width:620px){.dashboard-filter-sticky{top:109px}.dashboard-filter-card{padding:5px}.dashboard-filter-grid{gap:3px}.filter-tile select{min-height:37px;padding-top:13px}}
+
+
+/* ===== VERSION 9 UI ===== */
+.workspace-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:360px;margin:6px auto 0;background:#eef2f6;border-radius:12px;padding:3px}.workspace-switch button{border:0;background:transparent;border-radius:9px;padding:6px 8px;font-weight:800;font-size:10px;color:var(--muted)}.workspace-switch button.active{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(20,35,55,.08)}
+.nav-in{grid-template-columns:repeat(4,1fr)!important}.filter-tile select{display:none}.filter-tile .multi-filter-btn{width:100%;border:0;background:transparent;text-align:right;padding:15px 8px 6px;font-size:10px;color:var(--text);min-height:37px}.filter-tile .multi-filter-btn.has{font-weight:900;color:var(--accent)}
+.mini-sheet{max-width:520px}.multi-filter-options{display:grid;gap:6px;max-height:55vh;overflow:auto}.multi-filter-option{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:10px}.multi-filter-option input{width:auto}.multi-filter-option .swatch{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.v9-card{position:relative;border-right:5px solid var(--item-color,#607d8b);padding:8px 10px}.v9-card .topline{display:flex;align-items:center;gap:5px;min-width:0}.v9-card .title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v9-badges{display:flex;gap:4px;align-items:center;margin-top:5px;overflow:hidden}.v9-badge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 6px;font-size:9px;white-space:nowrap}.person-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.view-mode-toggle{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 8px;font-size:9px}.personal-simple .project-wrap,.personal-simple .stage-wrap,.personal-simple #activityPeople,.personal-simple #addActivityPerson,.personal-simple #activityOrgans{display:none!important}.personal-simple .resolution-only{display:none!important}.ws-hidden{display:none!important}.base-row.v9{grid-template-columns:1fr 42px 42px 34px 34px}.base-row.v9-topic{grid-template-columns:1fr 52px 44px 34px}.base-row.v9-project{grid-template-columns:1fr 70px 54px}.status-color{width:8px;height:8px;border-radius:50%;display:inline-block}.project-section-title{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px}.stage-card{border-right:3px solid #c8d1dc}.stage-card.done{opacity:.68}.stage-card .stage-items{margin-top:6px}.stage-add-types{display:flex;gap:4px;flex-wrap:wrap}.stage-add-types button{font-size:9px;padding:5px 7px}.personal-hint{font-size:10px;color:var(--muted);padding:4px 2px 0}.full-card .v9-extra{display:block}.compact-card .v9-extra{display:none}.base-row input[type=color]{min-width:40px}
+
+
+/* ===== VERSION 10 ===== */
+.dashboard-filter-grid{gap:7px}.filter-tile{border:1px solid #d9e0e8;border-radius:11px;background:#fff;overflow:hidden;min-height:48px}.filter-tile span{font-size:10.5px!important;font-weight:900;color:#53606e;top:5px}.filter-tile .multi-filter-btn{font-size:12px!important;font-weight:800;padding:20px 9px 6px;min-height:46px}.dashboard-filter-card{padding:7px}.dashboard-filter-sticky{padding-bottom:5px}
+.v10-master-row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.v10-master-row:last-child{border-bottom:0}.v10-master-name{min-width:0;display:flex;align-items:center;gap:8px;font-weight:800}.v10-master-name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v10-color{width:11px;height:11px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(0,0,0,.12)}.v10-edit,.v10-delete{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:900}.v10-delete{color:var(--danger);border-color:#efcaca}.v10-empty{color:var(--muted);padding:12px;text-align:center}
+.v10-priority-chip{font-size:8px!important;border-radius:999px;padding:2px 6px;font-weight:900;white-space:nowrap}.v9-card{padding-top:7px;padding-bottom:7px}.v9-card .topline{min-height:21px}.v9-badges{margin-top:4px}
+.v10-project-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}.v10-kpi{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center}.v10-kpi b{display:block;font-size:15px}.v10-kpi span{font-size:8px;color:var(--muted)}.v10-progress-wrap{margin:8px 0}.v10-progress-label{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:4px}.v10-progress{height:7px;border-radius:999px;background:#edf1f5;overflow:hidden}.v10-progress i{display:block;height:100%;background:var(--ok);border-radius:inherit}.v10-project-section{margin:12px 0 6px;font-weight:900;font-size:12px}.stage-card{padding:9px}.stage-add-types{margin-top:7px}.stage-add-types button{padding:5px 7px}
+.v10-filter-option{display:flex;align-items:center;gap:9px;width:100%;text-align:right;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-weight:800}.v10-filter-option.selected{border-color:var(--accent);background:var(--accent2);color:var(--accent)}.v10-filter-option .checkmark{margin-right:auto;font-size:13px;opacity:.25}.v10-filter-option.selected .checkmark{opacity:1}.v10-filter-option .swatch{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+#masterEditColorWrap{display:none}.v10-person-delete{width:100%;margin-top:7px;border:1px solid #efcaca;background:#fff5f5;color:var(--danger);border-radius:10px;padding:10px;font-weight:900}
+@media(max-width:620px){.dashboard-filter-grid{gap:5px}.filter-tile span{font-size:10px!important}.filter-tile .multi-filter-btn{font-size:11.5px!important}.v10-project-kpis{grid-template-columns:repeat(4,1fr)}.v10-kpi b{font-size:14px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="top">
+  <div><div class="clock" id="clock">--:--</div><div class="dates"><div class="main" id="jdate"></div><div id="gdate"></div><div id="hdate"></div></div></div>
+  <div style="display:flex;align-items:center;gap:7px">
+   <div class="brand"><b>دفتر من</b><div class="meta">نسخه آزمایشی ۱۰</div></div>
+   <div class="header-tools"><button id="fontBtn" class="head-icon" title="اندازه نوشته">Aa</button><button id="exitTop" class="head-icon exit" title="خروج">⏻</button></div>
+  </div>
+ </div>
+ <div class="workspace-switch" id="workspaceSwitch">
+  <button data-ws="work" class="active">کاری</button><button data-ws="personal">شخصی</button><button data-ws="all">همه</button>
+ </div>
+ <div class="add-wrap">
+  <button id="addMain" class="add-main">+ فعالیت</button>
+  <div id="addMenu" class="add-menu">
+    <button data-new="task">کار</button><button data-new="event">جلسه</button><button data-new="follow">پیگیری</button>
+    <button data-new="instruction">دستور</button><button data-new="resolution">مصوبه</button><button data-new="note">یادداشت</button>
+    <button data-new="special">ویژه</button><button data-special-new style="display:none"></button><button data-project-new>پروژه</button>
+  </div>
+ </div>
+</header>
+
+<main class="content">
+<section id="dashboardView" class="view active">
+ <div id="dashChips" style="display:none"></div>
+ <div class="dashboard-filter-sticky">
+  <div class="dashboard-filter-card">
+   <div class="dashboard-filter-grid">
+    <div class="filter-tile"><span>موضوعات</span><select id="fType"><option value="">همه موضوعات</option><option value="task">کار</option><option value="event">جلسه</option><option value="follow">پیگیری</option><option value="instruction">دستور</option><option value="resolution">مصوبه</option><option value="note">یادداشت</option></select></div>
+    <div class="filter-tile"><span>اهمیت</span><select id="fPriority"></select></div>
+    <div class="filter-tile"><span>پروژه</span><select id="fProject"><option value="">همه پروژه‌ها</option></select></div>
+    <div class="filter-tile"><span>وضعیت</span><select id="fStatus"></select></div>
+    <div class="filter-tile"><span>افراد</span><select id="fPerson"><option value="">همه افراد</option></select></div>
+    <div class="filter-tile"><span>ارکان و نهادها</span><select id="fOrgan"><option value="">همه ارکان / نهادها</option></select></div>
+   </div>
+   <div class="dashboard-search-row"><input id="dashSearch" class="dashboard-search" placeholder="جست‌وجو در فعالیت‌ها..."><button id="clearDashboardFilters" class="secondary clear-inline">پاک کردن</button></div>
+  </div>
+ </div>
+ <div class="dashboard-list-head"><b id="dashTitle">فعالیت‌ها</b><span id="dashCount" class="meta"></span></div>
+ <div id="dashboardList"></div>
+</section>
+
+<section id="calendarView" class="view">
+ <div class="calendar-head"><button id="prevMonth">‹</button><b id="calTitle"></b><button id="nextMonth">›</button></div>
+ <div class="cal-grid" id="calendarGrid"></div>
+ <div class="section" style="margin-top:8px"><div class="sec-head"><h3>برنامه روز</h3><button class="secondary" id="addForDay">+ ثبت</button></div><div id="dayList"></div></div>
+</section>
+
+<section id="listView" class="view" style="display:none!important"><span id="listCount"></span><input id="listSearch" style="display:none"><div id="allList"></div></section>
+
+<section id="specialView" class="view"><div class="sec-head"><h3>امور ویژه</h3><button class="secondary" id="newSpecial">+ امر ویژه</button></div><div id="specialList"></div></section>
+<section id="projectView" class="view"><div class="sec-head"><h3>پروژه‌ها</h3><button class="secondary" id="newProject">+ پروژه</button></div><input id="projectSearch" placeholder="جست‌وجوی پروژه..."><div id="projectList"></div></section>
+<section id="peopleView" class="view"><div class="sec-head"><h3>افراد</h3><button class="secondary" id="newPerson">+ فرد</button></div><input id="peopleSearch" placeholder="جست‌وجوی فرد..."><div id="peopleList"></div></section>
+<section id="moreView" class="view">
+ <button class="secondary" id="historyBtn" style="width:100%;margin-bottom:6px">🕘 تاریخچه</button>
+ <button class="secondary" id="baseDataBtn" style="width:100%;margin-bottom:6px">⚙ مدیریت اطلاعات پایه</button>
+ <button id="organsBtn" style="display:none"></button>
+ <button class="secondary" id="docsBtn" style="width:100%;margin-bottom:6px">📎 اسناد و پیوست‌ها</button>
+ <button class="secondary" id="backupBtn" style="width:100%;margin-bottom:6px">⬇ نسخه پشتیبان</button>
+ <button class="secondary" id="restoreBtn" style="width:100%;margin-bottom:6px">⬆ بازیابی نسخه پشتیبان</button>
+ <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+</section>
+<section id="historyView" class="view"><div class="sec-head"><h3>تاریخچه</h3><button class="secondary" id="backHistory">بازگشت</button></div><input id="historySearch" placeholder="جست‌وجو در سوابق..."><div id="historyList"></div></section>
+</main>
+</div>
+
+<nav class="nav"><div class="nav-in">
+ <button class="active" data-view="dashboardView"><span class="icon">⌂</span>داشبورد</button>
+ <button data-view="calendarView"><span class="icon">▦</span>تقویم</button>
+ <button data-view="projectView"><span class="icon">◫</span>پروژه</button>
+ <button data-view="moreView"><span class="icon">•••</span>بیشتر</button>
+</div></nav>
+
+<!-- ACTIVITY FORM -->
+<div class="modal" id="activityModal"><div class="sheet">
+ <div class="sheet-head"><h3 id="activityFormTitle">فعالیت</h3><button class="close" data-close="activityModal">✕</button></div>
+ <form id="activityForm">
+  <input type="hidden" id="activityId"><input type="hidden" id="activityType">
+  <div id="typeHelp" class="help"></div>
+  <div class="form-grid" style="margin-top:8px">
+   <div class="full"><div class="label">عنوان</div><input id="aTitle" required></div>
+   <div class="full"><div class="label">شرح / یادداشت</div><div class="voice-row"><textarea id="aDesc"></textarea><button type="button" class="mic" data-mic="aDesc">🎤</button></div></div>
+   <div class="date-wrap"><div class="label">تاریخ</div><input id="aDate" class="jalali-date" readonly placeholder="انتخاب تاریخ"></div>
+   <div class="time-wrap"><div class="label">ساعت</div><input id="aTime" type="time"></div>
+   <div class="priority-wrap"><div class="label">اهمیت</div><select id="aPriority"><option value="normal">عادی</option><option value="high">مهم</option><option value="urgent">فوری</option></select></div>
+   <div class="status-wrap"><div class="label">وضعیت</div><select id="aStatus"><option value="active">باز</option><option value="progress">جاری / در حال انجام</option><option value="waiting">منتظر دیگران</option><option value="deferred">موکول‌شده</option><option value="partial">ناقص انجام‌شده</option><option value="done">انجام‌شده</option><option value="cancelled">لغوشده</option></select></div>
+   <div class="project-wrap"><div class="label">پروژه مرتبط</div><select id="aProject"></select></div>
+   <div class="stage-wrap"><div class="label">مرحله پروژه</div><select id="aStage"><option value="">بدون مرحله</option></select></div>
+   <div class="full"><div class="label">افراد مرتبط و نقش هر فرد</div><div id="activityPeople"></div><button class="secondary" type="button" id="addActivityPerson">+ افزودن شخص</button></div>
+   <div class="full"><div class="label">رکن / نهاد مرتبط</div><div id="activityOrgans" class="multi"></div></div>
+   <div class="event-only full"><div class="label">نوع جلسه</div><select id="meetingKind"><option value="planned">برنامه‌ریزی‌شده</option><option value="adhoc">فوری / بداهه</option></select></div>
+   <div class="event-only full"><div class="label">دستور جلسه / آمادگی</div><textarea id="meetingAgenda"></textarea></div>
+   <div class="resolution-only"><div class="label">مرجع مصوبه</div><select id="resolutionSource"><option value="board">هیئت‌مدیره</option><option value="executive">هیئت‌عامل</option><option value="other">سایر</option></select></div>
+   <div class="resolution-only"><div class="label">شماره / ردیف مصوبه</div><input id="resolutionNo"></div>
+   <div class="resolution-only full"><div class="label">شماره / تاریخ صورتجلسه</div><input id="minutesRef"></div>
+   <div class="resolution-only full"><div class="label">متن مصوبه</div><textarea id="resolutionText"></textarea></div>
+   <div class="full"><div class="label">چک‌لیست</div><div id="checkRows"></div><button class="secondary" type="button" id="addCheck">+ مورد چک‌لیست</button><div id="checkInfo" class="meta"></div></div>
+   <div class="full"><div class="label">نتیجه / جمع‌بندی نهایی</div><div class="voice-row"><textarea id="aResult"></textarea><button type="button" class="mic" data-mic="aResult">🎤</button></div></div>
+   <div class="full"><div class="label">علت وضعیت نهایی / تعویق / لغو / ناقص ماندن</div><textarea id="aReason"></textarea></div>
+   <div class="full"><div class="label">اقدام بعدی</div><textarea id="aNext"></textarea></div>
+   <div><div class="label">تاریخ ثبت نتیجه</div><input id="aResultDate" class="jalali-date" readonly placeholder="انتخاب تاریخ"></div>
+   <div><div class="label">یادآوری</div><select id="aReminder"><option value="">بدون یادآوری</option><option value="0">در زمان مقرر</option><option value="15">۱۵ دقیقه قبل</option><option value="30">۳۰ دقیقه قبل</option><option value="60">۱ ساعت قبل</option><option value="1440">۱ روز قبل</option></select></div>
+   <div class="full"><div class="label">پیوست</div><input id="aFiles" type="file" multiple accept="image/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"><div id="aFileList"></div></div>
+  </div>
+  <button class="save">ذخیره فعالیت</button>
+ </form>
+</div></div>
+
+<!-- DETAILS -->
+<div class="modal" id="detailModal"><div class="sheet"><div class="sheet-head"><h3 id="detailTitle"></h3><button class="close" data-close="detailModal">✕</button></div><div id="detailBody"></div></div></div>
+
+<!-- PERSON -->
+<div class="modal" id="personModal"><div class="sheet"><div class="sheet-head"><h3>فرد</h3><button class="close" data-close="personModal">✕</button></div>
+<form id="personForm"><input type="hidden" id="personId"><div class="form-grid">
+<div><div class="label">نام</div><input id="personName" required></div><div><div class="label">سمت</div><input id="personRole"></div>
+<div><div class="label">رابطه سازمانی</div><select id="personRelation"><option value="superior">مافوق</option><option value="peer">همکار</option><option value="subordinate">زیرمجموعه</option><option value="other">سایر</option></select></div>
+<div><div class="label">واحد</div><input id="personUnit"></div><div><div class="label">رنگ</div><input id="personColor" type="color" value="#546e7a"></div><div><div class="label">موبایل</div><input id="personMobile"></div><div class="full"><div class="label">توضیح</div><input id="personNote"></div>
+</div><button class="save">ذخیره</button></form></div></div>
+
+<!-- PROJECT -->
+<div class="modal" id="projectModal"><div class="sheet"><div class="sheet-head"><h3>پروژه</h3><button class="close" data-close="projectModal">✕</button></div>
+<form id="projectForm"><input type="hidden" id="projectId"><div class="form-grid">
+<div class="full"><div class="label">عنوان پروژه</div><input id="projectName" required></div>
+<div><div class="label">شروع</div><input id="projectStart" class="jalali-date" readonly placeholder="انتخاب تاریخ"></div>
+<div><div class="label">موعد</div><input id="projectDue" class="jalali-date" readonly placeholder="انتخاب تاریخ"></div>
+<div><div class="label">وضعیت</div><select id="projectStatus"><option value="active">جاری</option><option value="waiting">منتظر</option><option value="paused">متوقف</option><option value="done">تکمیل‌شده</option><option value="cancelled">لغوشده</option></select></div>
+<div class="full"><div class="label">توضیحات</div><textarea id="projectDesc"></textarea></div>
+<div class="full"><div class="label">ارکان / نهادهای مرتبط</div><div id="projectOrgans" class="multi"></div></div>
+<div class="full"><div class="label">مراحل پروژه</div><div id="projectStages"></div><button class="secondary" type="button" id="addStage">+ مرحله</button></div>
+</div><div class="form-footer"><button type="button" class="secondary" id="cancelProject">انصراف</button><button class="save project-save" type="submit">ذخیره پروژه</button></div></form></div></div>
+
+<!-- SPECIAL -->
+<div class="modal" id="specialModal"><div class="sheet"><div class="sheet-head"><h3>امر ویژه</h3><button class="close" data-close="specialModal">✕</button></div>
+<form id="specialForm"><input type="hidden" id="specialId"><div class="form-grid">
+<div class="full"><div class="label">عنوان</div><input id="specialTitle" required></div>
+<div><div class="label">دستوردهنده</div><select id="specialIssuer"></select></div><div><div class="label">اهمیت</div><select id="specialPriority"><option value="normal">عادی</option><option value="high">مهم</option><option value="urgent">فوری</option></select></div>
+<div><div class="label">شروع</div><input id="specialStart" class="jalali-date" readonly></div><div><div class="label">موعد</div><input id="specialDue" class="jalali-date" readonly></div>
+<div class="full"><div class="label">شرح</div><textarea id="specialDesc"></textarea></div>
+<div class="full"><div class="label">افراد و وظایف</div><div id="specialPeople"></div><button type="button" class="secondary" id="addSpecialPerson">+ نفر</button></div>
+<div class="full"><div class="label">وضعیت</div><select id="specialStatus"><option value="active">باز</option><option value="progress">جاری</option><option value="waiting">منتظر دیگران</option><option value="paused">متوقف</option><option value="done">تکمیل‌شده</option><option value="cancelled">لغوشده</option></select></div>
+</div><button class="save">ذخیره</button></form></div></div>
+
+
+<!-- BASE DATA -->
+<div class="modal" id="baseDataModal"><div class="sheet">
+ <div class="sheet-head"><h3>مدیریت اطلاعات پایه</h3><button class="close" data-close="baseDataModal">✕</button></div>
+ <div class="base-tabs" id="baseTabs">
+  <button class="active" data-base="topics">موضوعات</button>
+  <button data-base="priorities">اهمیت</button>
+  <button data-base="projects">پروژه‌ها</button>
+  <button data-base="statuses">وضعیت‌ها</button>
+  <button data-base="people">افراد</button>
+  <button data-base="organs">ارکان و نهادها</button>
+ </div>
+ <div id="baseTopics" class="base-pane active">
+  <div class="help">موضوعات داشبورد و فرم فعالیت را از اینجا مدیریت کنید.</div>
+  <div id="baseTopicList" style="margin-top:8px"></div>
+  <div class="add-inline"><input id="baseNewTopic" placeholder="موضوع جدید"><button id="baseAddTopic" class="secondary" type="button">افزودن</button></div>
+ </div>
+ <div id="baseProjects" class="base-pane">
+  <div class="help">پروژه‌ها هم صفحه مستقل دارند و هم از اینجا قابل مدیریت‌اند.</div>
+  <div id="baseProjectList" style="margin-top:8px"></div>
+  <button id="baseAddProject" class="save" type="button">+ پروژه جدید</button>
+ </div>
+ <div id="basePeople" class="base-pane">
+  <div class="help">از اینجا افراد را اضافه، ویرایش، غیرفعال یا حذف کنید.</div>
+  <div id="basePeopleList" style="margin-top:8px"></div>
+  <button id="baseAddPerson" class="save" type="button">+ فرد جدید</button>
+ </div>
+ <div id="baseOrgans" class="base-pane">
+  <div class="help">ارکان و نهادها در فرم فعالیت‌ها و فیلتر داشبورد استفاده می‌شوند.</div>
+  <div id="baseOrganList" style="margin-top:8px"></div>
+  <div class="add-inline"><input id="baseNewOrgan" placeholder="نام رکن / نهاد"><button id="baseAddOrgan" class="secondary" type="button">افزودن</button></div>
+ </div>
+ <div id="baseStatuses" class="base-pane">
+  <div class="help">نام وضعیت‌ها قابل ویرایش است. وضعیت‌های دارای سابقه به‌جای حذف بهتر است غیرفعال شوند.</div>
+  <div id="baseStatusList" style="margin-top:8px"></div>
+  <div class="add-inline"><input id="baseNewStatus" placeholder="وضعیت جدید"><button id="baseAddStatus" class="secondary" type="button">افزودن</button></div>
+ </div>
+ <div id="basePriorities" class="base-pane">
+  <div class="help">برای هر سطح اهمیت رنگ تعیین کنید تا در فهرست با یک نگاه تشخیص داده شود.</div>
+  <div id="basePriorityList" style="margin-top:8px"></div>
+  <div class="add-inline"><input id="baseNewPriority" placeholder="سطح اهمیت جدید"><button id="baseAddPriority" class="secondary" type="button">افزودن</button></div>
+ </div>
+</div></div>
+
+
+<!-- MASTER EDIT V10 -->
+<div class="modal" id="masterEditModal"><div class="sheet mini-sheet">
+ <div class="sheet-head"><h3 id="masterEditTitle">ویرایش</h3><button class="close" data-close="masterEditModal">✕</button></div>
+ <input type="hidden" id="masterEditKind"><input type="hidden" id="masterEditId">
+ <div class="label">عنوان</div><input id="masterEditName">
+ <div id="masterEditColorWrap" style="margin-top:8px"><div class="label">رنگ</div><input id="masterEditColor" type="color" value="#607d8b"></div>
+ <button id="masterEditSave" class="save" type="button">ذخیره تغییرات</button>
+</div></div>
+
+<!-- ORGANS -->
+<div class="modal" id="organsModal"><div class="sheet"><div class="sheet-head"><h3>ارکان و نهادها</h3><button class="close" data-close="organsModal">✕</button></div>
+<div class="help">این فهرست به‌عنوان ویژگی و فیلتر فعالیت‌ها استفاده می‌شود.</div><div id="organManager" style="margin-top:8px"></div>
+<div class="row"><input id="newOrgan" placeholder="نام رکن یا نهاد"><button id="addOrgan" class="secondary">افزودن</button></div>
+</div></div>
+
+<!-- MULTI FILTER -->
+<div class="modal" id="multiFilterModal"><div class="sheet mini-sheet">
+ <div class="sheet-head"><h3 id="multiFilterTitle">فیلتر</h3><button class="close" data-close="multiFilterModal">✕</button></div>
+ <div id="multiFilterOptions" class="multi-filter-options"></div>
+ <div class="form-footer"><button type="button" class="secondary" id="multiFilterClear">پاک کردن</button><button type="button" class="save" id="multiFilterApply">اعمال</button></div>
+</div></div>
+
+<!-- DATE PICKER -->
+<div class="modal" id="dateModal"><div class="sheet"><div class="sheet-head"><h3>انتخاب تاریخ</h3><button class="close" id="closeDate">✕</button></div>
+<div class="jp-head"><button id="jpPrev">‹</button><b id="jpTitle"></b><button id="jpNext">›</button></div><div class="jp-grid" id="jpGrid"></div>
+<div class="form-grid" style="margin-top:8px"><button class="secondary" id="jpToday" type="button">امروز</button><button class="secondary" id="jpTomorrow" type="button">فردا</button><button class="secondary" id="jpClear" type="button">پاک کردن</button></div>
+</div></div>
+
+<!-- DOCUMENTS -->
+<div class="modal" id="docsModal"><div class="sheet"><div class="sheet-head"><h3>اسناد و پیوست‌ها</h3><button class="close" data-close="docsModal">✕</button></div><div id="docsList"></div></div></div>
+
+<script>
+const KEY='workDeskV6';
+const oldKeys=['workDeskV5','workDeskV4','workDeskV3'];
+const faMonths=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const faDays=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+let dirty=false,dashMode='all',selectedISO='',calOffset=0,dateTarget=null,jpYear=0,jpMonth=0,attachmentIds=[];
+function div(a,b){return ~~(a/b)} function mod(a,b){return a-~~(a/b)*b}
+function jalCal(jy){const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];let gy=jy+621,leapJ=-14,jp=breaks[0],jm,jump,leap,leapG,march,n;for(let i=1;i<breaks.length;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;leapJ+=div(jump,33)*8+div(mod(jump,33),4);jp=jm}n=jy-jp;leapJ+=div(n,33)*8+div(mod(n,33)+3,4);if(mod(jump,33)===4&&jump-n===4)leapJ++;leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;march=20+leapJ-leapG;if(jump-n<6)n=n-jump+div(jump+4,33)*33;leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;return{leap,gy,march}}
+function g2d(gy,gm,gd){let d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;return d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752}
+function d2g(jdn){let j=4*jdn+139361631;j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;let i=div(mod(j,1461),4)*5+308;return{gd:div(mod(i,153),5)+1,gm:mod(div(i,153),12)+1,gy:div(j,1461)-100100+div(8-mod(div(i,153),12)-1,6)}}
+function j2d(jy,jm,jd){let r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1}
+function d2j(jdn){let g=d2g(jdn),jy=g.gy-621,r=jalCal(jy),j1=g2d(g.gy,3,r.march),k=jdn-j1,jm,jd;if(k>=0){if(k<=185){jm=1+div(k,31);jd=mod(k,31)+1;return{jy,jm,jd}}k-=186}else{jy--;k+=179;if(r.leap===1)k++}jm=7+div(k,30);jd=mod(k,30)+1;return{jy,jm,jd}}
+function toJalali(d){return d2j(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()))}function toGregorian(jy,jm,jd){return d2g(j2d(jy,jm,jd))}
+function pad(n){return String(n).padStart(2,'0')}function isoToday(){let d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}function jFromISO(iso){if(!iso)return'';let[y,m,d]=iso.split('-').map(Number),j=d2j(g2d(y,m,d));return`${j.jy}/${pad(j.jm)}/${pad(j.jd)}`}function isoFromJ(s){let m=String(s||'').match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return'';let g=toGregorian(+m[1],+m[2],+m[3]);return`${g.gy}-${pad(g.gm)}-${pad(g.gd)}`}
+function fa(v){return String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function hijri(d){try{return new Intl.DateTimeFormat('fa-IR-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch{return''}}function hijriDay(d){try{return new Intl.DateTimeFormat('fa-IR-u-ca-islamic',{day:'numeric'}).format(d)}catch{return''}}
+function uid(p='x'){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)} function now(){let d=new Date();return`${isoToday()}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+const def={task:'کار: فعالیتی که خود من مسئول انجام مستقیم آن هستم.',event:'جلسه: رویدادی در زمان مشخص با یک یا چند نفر.',follow:'پیگیری: موضوعی که باید نتیجه یا اقدام شخص دیگری را دنبال کنم.',instruction:'دستور: موضوعی که اجرای آن از طرف یک شخص به شخص دیگری سپرده شده و باید کنترل شود.',resolution:'مصوبه: تعهد رسمی ناشی از صورتجلسه که باید تا نتیجه نهایی پیگیری شود.',note:'یادداشت: اطلاعاتی برای ثبت و نگهداری که الزاماً اقدام اجرایی ندارد.'}
+function typeLabel(t){return{task:'کار',event:'جلسه',follow:'پیگیری',instruction:'دستور',resolution:'مصوبه',note:'یادداشت'}[t]||t}
+function statusLabel(s){return{active:'باز',progress:'جاری',waiting:'منتظر دیگران',deferred:'موکول‌شده',partial:'ناقص',done:'انجام‌شده',cancelled:'لغوشده',archived:'بایگانی',paused:'متوقف'}[s]||s}
+function priorityLabel(p){return p==='urgent'?'فوری':p==='high'?'مهم':'عادی'}function relationLabel(r){return{superior:'مافوق',peer:'همکار',subordinate:'زیردست',other:'سایر'}[r]||'سایر'}
+function emptyState(){return{people:[],projects:[],items:[],specials:[],organs:[],deleted:[]}}
+function migrate(raw){
+ let S=raw&&typeof raw==='object'?raw:emptyState();
+ for(const k of ['people','projects','items','specials','organs','deleted'])if(!Array.isArray(S[k]))S[k]=[];
+ if(!S.organs.length)S.organs=[{id:'o1',name:'بیمه مرکزی',active:true},{id:'o2',name:'بانک تجارت',active:true},{id:'o3',name:'سازمان بورس',active:true},{id:'o4',name:'هیئت‌مدیره',active:true},{id:'o5',name:'هیئت‌عامل',active:true}];
+ S.people.forEach(p=>{if(p.active===undefined)p.active=true});
+ S.projects.forEach(p=>{if(!Array.isArray(p.stages))p.stages=[];if(!Array.isArray(p.organIds))p.organIds=[]});
+ S.items.forEach(x=>{if(!Array.isArray(x.people))x.people=[];if(!Array.isArray(x.organIds))x.organIds=[];if(!Array.isArray(x.checklist))x.checklist=[];if(!Array.isArray(x.attachments))x.attachments=[];if(x.archived===undefined)x.archived=false;if(!x.status)x.status='active';if(!x.priority)x.priority='normal'});
+ return S
+}
+function load(){
+ let raw=null;
+ try{raw=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
+ if(!raw){for(const k of oldKeys){try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x){raw=x;break}}catch{}}}
+ const S=migrate(raw||emptyState());save(S);return S
+}
+function save(S){localStorage.setItem(KEY,JSON.stringify(S))}
+function state(){return load()}
+function lookupPersonName(id){return state().people.find(p=>p.id===id)?.name||''}function lookupProjectName(id){return state().projects.find(p=>p.id===id)?.name||''}function stageName(pid,sid){return state().projects.find(p=>p.id===pid)?.stages.find(s=>s.id===sid)?.name||''}
+function tick(){let d=new Date(),j=toJalali(d);clock.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;jdate.textContent=`${faDays[d.getDay()]} ${fa(j.jd)} ${faMonths[j.jm-1]} ${fa(j.jy)}`;gdate.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});hdate.textContent=hijri(d)}setInterval(tick,1000);tick();
+function fillCoreSelects(){
+ const S=state();const activePeople=S.people.filter(p=>p.active!==false),activeProjects=S.projects.filter(p=>p.status!=='done'&&p.status!=='cancelled');
+ aProject.innerHTML='<option value="">بدون پروژه</option>'+activeProjects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ specialIssuer.innerHTML='<option value="">انتخاب نشده</option>'+activePeople.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ fPerson.innerHTML='<option value="">همه افراد</option>'+activePeople.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ fProject.innerHTML='<option value="">همه پروژه‌ها</option>'+S.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ fOrgan.innerHTML='<option value="">همه ارکان / نهادها</option>'+S.organs.filter(o=>o.active!==false).map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('');
+}
+function organBoxes(selected=[]){return state().organs.filter(o=>o.active!==false).map(o=>`<label><input type="checkbox" value="${o.id}" ${selected.includes(o.id)?'checked':''}><span>${esc(o.name)}</span></label>`).join('')||'<div class="meta">موردی تعریف نشده است.</div>'}
+function peopleText(x){return(x.people||[]).map(p=>lookupPersonName(p.personId)).filter(Boolean).join('، ')}
+function card(x){
+ const stat=x.archived?'archived':x.status,orgs=(x.organIds||[]).map(id=>state().organs.find(o=>o.id===id)?.name).filter(Boolean),cl=x.checklist||[],done=cl.filter(c=>c.done).length;
+ return`<div class="card clickable" data-item="${x.id}"><div class="row"><div class="dot ${x.priority==='urgent'?'danger':x.priority==='high'?'warn':''}"></div><div class="grow">
+ <div class="title">${esc(x.title)}</div>
+ <div class="meta"><span class="pill blue">${typeLabel(x.type)}</span><span class="pill ${stat==='done'?'green':stat==='waiting'?'purple':''}">${statusLabel(stat)}</span><span class="pill ${x.priority==='urgent'?'red':x.priority==='high'?'warn':''}">${priorityLabel(x.priority)}</span></div>
+ <div class="meta">${[x.date?jFromISO(x.date):'',x.time||'',peopleText(x)?'👤 '+peopleText(x):'',x.projectId?'◫ '+lookupProjectName(x.projectId):'',x.stageId?'مرحله: '+stageName(x.projectId,x.stageId):''].filter(Boolean).join(' • ')}</div>
+ ${orgs.length?`<div class="meta">رکن/نهاد: ${orgs.map(esc).join('، ')}</div>`:''}
+ ${cl.length?`<div class="meta">چک‌لیست: ${fa(done)}/${fa(cl.length)}</div>`:''}
+ </div></div></div>`
+}
+function bindCards(){document.querySelectorAll('[data-item]').forEach(e=>e.onclick=()=>openDetail(e.dataset.item))}
+function projectCard(p){
+ const rel=state().items.filter(x=>x.projectId===p.id&&!x.archived&&!['done','cancelled'].includes(x.status)),done=p.stages.filter(s=>s.done).length;
+ return`<div class="card clickable" data-project="${p.id}"><div class="title">${esc(p.name)}</div><div class="meta">${statusLabel(p.status)} • ${fa(done)}/${fa(p.stages.length)} مرحله • ${fa(rel.length)} فعالیت باز</div><div class="progress"><span style="width:${p.stages.length?Math.round(done/p.stages.length*100):0}%"></span></div></div>`
+}
+function bindProjects(){document.querySelectorAll('[data-project]').forEach(e=>e.onclick=()=>openProjectDetail(e.dataset.project))}
+function renderDashboard(){
+ const S=state(),today=isoToday(),q=dashSearch.value.trim().toLowerCase();
+ if(dashMode==='project'){
+   dashTitle.textContent='پروژه‌های جاری';let arr=S.projects.filter(p=>p.status==='active');if(q)arr=arr.filter(p=>`${p.name} ${p.desc||''}`.toLowerCase().includes(q));dashCount.textContent=`${fa(arr.length)} پروژه`;dashboardList.innerHTML=arr.length?arr.map(projectCard).join(''):'<div class="empty">موردی پیدا نشد.</div>';bindProjects();return
+ }
+ let arr=S.items.filter(x=>!x.archived&&!['done','cancelled'].includes(x.status));
+ if(dashMode==='today')arr=arr.filter(x=>x.date===today);
+ if(dashMode==='overdue')arr=arr.filter(x=>x.date&&x.date<today);
+ if(dashMode==='urgent')arr=arr.filter(x=>x.priority==='urgent'||x.priority==='high');
+ if(dashMode==='waiting')arr=arr.filter(x=>x.status==='waiting');
+ if(dashMode==='event')arr=arr.filter(x=>x.type==='event');
+ if(dashMode==='resolution')arr=arr.filter(x=>x.type==='resolution');
+ if(q)arr=arr.filter(x=>`${x.title} ${x.desc||''} ${x.result||''} ${peopleText(x)} ${lookupProjectName(x.projectId)}`.toLowerCase().includes(q));
+ arr.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
+ dashTitle.textContent={all:'همه فعالیت‌های فعال',today:'فعالیت‌های امروز',overdue:'موارد عقب‌افتاده',urgent:'موارد مهم و فوری',waiting:'منتظر دیگران',event:'جلسات',resolution:'مصوبات'}[dashMode]||'فعالیت‌ها';
+ dashCount.textContent=`${fa(arr.length)} مورد`;dashboardList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">موردی پیدا نشد.</div>';bindCards()
+}
+function renderList(){
+ fillCoreSelects();const S=state(),q=listSearch.value.trim().toLowerCase();let arr=[...S.items];
+ if(fType.value)arr=arr.filter(x=>x.type===fType.value);
+ if(fStatus.value)arr=arr.filter(x=>(x.archived?'archived':x.status)===fStatus.value);else arr=arr.filter(x=>!x.archived);
+ if(fPriority.value)arr=arr.filter(x=>x.priority===fPriority.value);
+ if(fPerson.value)arr=arr.filter(x=>(x.people||[]).some(p=>p.personId===fPerson.value));
+ if(fProject.value)arr=arr.filter(x=>x.projectId===fProject.value);
+ if(fOrgan.value)arr=arr.filter(x=>(x.organIds||[]).includes(fOrgan.value));
+ if(q)arr=arr.filter(x=>`${x.title} ${x.desc||''} ${x.result||''} ${peopleText(x)} ${lookupProjectName(x.projectId)}`.toLowerCase().includes(q));
+ arr.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ listCount.textContent=`${fa(arr.length)} مورد`;allList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">موردی پیدا نشد.</div>';bindCards()
+}
+function renderPeople(){
+ const S=state(),q=peopleSearch.value.trim();let arr=S.people.filter(p=>!q||`${p.name} ${p.role||''} ${p.unit||''}`.includes(q));
+ peopleList.innerHTML=arr.length?arr.map(p=>`<div class="card clickable" data-person="${p.id}" style="${p.active===false?'opacity:.55':''}"><div class="title">${esc(p.name)} <span class="pill">${relationLabel(p.relation)}</span></div><div class="meta">${esc(p.role||'')} ${p.unit?'• '+esc(p.unit):''}${p.active===false?' • غیرفعال':''}</div></div>`).join(''):'<div class="empty">فردی پیدا نشد.</div>';document.querySelectorAll('[data-person]').forEach(e=>e.onclick=()=>openPersonDetail(e.dataset.person))
+}
+function renderProjects(){const q=projectSearch.value.trim(),arr=state().projects.filter(p=>!q||`${p.name} ${p.desc||''}`.includes(q));projectList.innerHTML=arr.length?arr.map(projectCard).join(''):'<div class="empty">پروژه‌ای پیدا نشد.</div>';bindProjects()}
+function renderSpecials(){const arr=state().specials;specialList.innerHTML=arr.length?arr.map(s=>`<div class="card clickable" data-special="${s.id}"><div class="title">${esc(s.title)}</div><div class="meta">${statusLabel(s.status)} • ${priorityLabel(s.priority)}</div></div>`).join(''):'<div class="empty">امر ویژه‌ای ثبت نشده است.</div>';document.querySelectorAll('[data-special]').forEach(e=>e.onclick=()=>openSpecialDetail(e.dataset.special))}
+function renderHistory(){const q=historySearch.value.trim().toLowerCase(),arr=state().items.filter(x=>x.archived||['done','partial','deferred','cancelled'].includes(x.status)).filter(x=>!q||`${x.title} ${x.result||''} ${x.reason||''}`.toLowerCase().includes(q));historyList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">سابقه‌ای پیدا نشد.</div>';bindCards()}
+function renderAll(){renderDashboard();renderList();renderPeople();renderProjects();renderSpecials();renderHistory();renderCalendar()}
+function switchView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='calendarView')renderCalendar()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+/* add menu */
+addMain.onclick=()=>addMenu.classList.toggle('show');document.addEventListener('click',e=>{if(!e.target.closest('.add-wrap'))addMenu.classList.remove('show')});
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{addMenu.classList.remove('show');openActivity(b.dataset.new)});
+document.querySelector('[data-special-new]').onclick=()=>{addMenu.classList.remove('show');openSpecial()}
+/* Activity form */
+function addPersonRow(data={}){
+ const S=state(),row=document.createElement('div');row.className='mini-row';row.innerHTML=`<select class="ap-person"><option value="">شخص</option>${S.people.filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><select class="ap-role"><option value="related">مرتبط</option><option value="assignee">مسئول اجرا</option><option value="issuer">دستوردهنده</option><option value="followed">فرد مورد پیگیری</option><option value="attendee">شرکت‌کننده جلسه</option><option value="colleague">همکار</option></select><button type="button" class="remove">×</button>`;
+ activityPeople.appendChild(row);row.querySelector('.ap-person').value=data.personId||'';row.querySelector('.ap-role').value=data.role||'related';row.querySelector('.remove').onclick=()=>{row.remove();dirty=true}
+}
+function addCheckRow(data={}){
+ const row=document.createElement('div');row.className='check-row';row.dataset.id=data.id||uid('cl');row.innerHTML=`<input type="checkbox" class="cl-done" ${data.done?'checked':''}><input class="cl-text" value="${esc(data.text||'')}" placeholder="مورد چک‌لیست"><button type="button" class="remove">×</button>`;
+ checkRows.appendChild(row);row.querySelector('.remove').onclick=()=>{row.remove();updateCheck();dirty=true};row.querySelector('.cl-done').onchange=()=>{updateCheck();dirty=true};row.querySelector('.cl-text').oninput=()=>dirty=true;updateCheck()
+}
+function updateCheck(){const rows=[...checkRows.children],d=rows.filter(r=>r.querySelector('.cl-done').checked).length;checkInfo.textContent=rows.length?`${fa(d)} از ${fa(rows.length)} مورد انجام شده`:'چک‌لیستی تعریف نشده است.'}
+function updateStages(selected=''){const p=state().projects.find(p=>p.id===aProject.value);aStage.innerHTML='<option value="">بدون مرحله</option>'+(p?p.stages.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join(''):'');aStage.value=selected}
+aProject.onchange=()=>updateStages();addActivityPerson.onclick=()=>addPersonRow();addCheck.onclick=()=>addCheckRow();
+function configureActivityType(t){
+ activityType.value=t;activityFormTitle.textContent='ثبت '+typeLabel(t);typeHelp.textContent=def[t]||'';
+ document.querySelectorAll('.event-only').forEach(e=>e.style.display=t==='event'?'block':'none');document.querySelectorAll('.resolution-only').forEach(e=>e.style.display=t==='resolution'?'block':'none');
+ document.querySelectorAll('.date-wrap,.time-wrap,.priority-wrap,.status-wrap,.project-wrap,.stage-wrap').forEach(e=>e.style.display=t==='note'?'none':'block')
+}
+function openActivity(t,id='',presetISO=''){
+ fillCoreSelects();activityForm.reset();activityId.value=id;activityPeople.innerHTML='';checkRows.innerHTML='';attachmentIds=[];aFileList.innerHTML='';configureActivityType(t);
+ let j=toJalali(new Date());aDate.value=presetISO?jFromISO(presetISO):`${j.jy}/${pad(j.jm)}/${pad(j.jd)}`;activityOrgans.innerHTML=organBoxes([]);
+ if(id){const x=state().items.find(i=>i.id===id);if(!x)return;aTitle.value=x.title||'';aDesc.value=x.desc||'';aDate.value=x.date?jFromISO(x.date):'';aTime.value=x.time||'';aPriority.value=x.priority||'normal';aStatus.value=x.status||'active';aProject.value=x.projectId||'';updateStages(x.stageId||'');(x.people||[]).forEach(addPersonRow);if(!(x.people||[]).length)addPersonRow();activityOrgans.innerHTML=organBoxes(x.organIds||[]);meetingKind.value=x.meetingKind||'planned';meetingAgenda.value=x.agenda||'';resolutionSource.value=x.resolutionSource||'board';resolutionNo.value=x.resolutionNo||'';minutesRef.value=x.minutesRef||'';resolutionText.value=x.resolutionText||'';(x.checklist||[]).forEach(addCheckRow);if(!(x.checklist||[]).length)addCheckRow();aResult.value=x.result||'';aReason.value=x.reason||'';aNext.value=x.nextAction||'';aResultDate.value=x.resultDate||'';aReminder.value=x.reminder||'';attachmentIds=[...(x.attachments||[])];renderFileMeta()}else{addPersonRow();addCheckRow();updateStages()}
+ activityModal.classList.add('show');dirty=false
+}
+activityForm.addEventListener('input',()=>dirty=true);
+activityForm.onsubmit=async e=>{
+ e.preventDefault();const S=state(),id=activityId.value,t=activityType.value;let date=t==='note'?'':isoFromJ(aDate.value);if(t!=='note'&&!date){alert('تاریخ را انتخاب کنید.');return}
+ for(const f of [...aFiles.files])attachmentIds.push(await saveFile(f));
+ const people=[...activityPeople.children].map(r=>({personId:r.querySelector('.ap-person').value,role:r.querySelector('.ap-role').value})).filter(x=>x.personId);
+ const checklist=[...checkRows.children].map(r=>({id:r.dataset.id,text:r.querySelector('.cl-text').value.trim(),done:r.querySelector('.cl-done').checked})).filter(x=>x.text);
+ const organIds=[...activityOrgans.querySelectorAll('input:checked')].map(x=>x.value);
+ const obj={id:id||uid('i'),type:t,title:aTitle.value.trim(),desc:aDesc.value.trim(),date,time:t==='note'?'':aTime.value,priority:t==='note'?'normal':aPriority.value,status:t==='note'?'active':aStatus.value,archived:false,projectId:t==='note'?'':aProject.value,stageId:t==='note'?'':aStage.value,people,organIds,checklist,meetingKind:t==='event'?meetingKind.value:'',agenda:t==='event'?meetingAgenda.value.trim():'',resolutionSource:t==='resolution'?resolutionSource.value:'',resolutionNo:t==='resolution'?resolutionNo.value.trim():'',minutesRef:t==='resolution'?minutesRef.value.trim():'',resolutionText:t==='resolution'?resolutionText.value.trim():'',result:aResult.value.trim(),reason:aReason.value.trim(),nextAction:aNext.value.trim(),resultDate:aResultDate.value.trim(),reminder:aReminder.value,attachments:attachmentIds,createdAt:id?(S.items.find(x=>x.id===id)?.createdAt||now()):now(),updatedAt:now()};
+ if(t==='resolution'&&['done','cancelled'].includes(obj.status)&&!obj.result&&!obj.reason){alert('برای بستن مصوبه، نتیجه یا علت نهایی را ثبت کنید.');return}
+ if(id)Object.assign(S.items.find(x=>x.id===id),obj);else S.items.push(obj);save(S);dirty=false;activityModal.classList.remove('show');renderAll()
+}
+/* Details */
+function openDetail(id){
+ const S=state(),x=S.items.find(i=>i.id===id);if(!x)return;const orgs=(x.organIds||[]).map(id=>S.organs.find(o=>o.id===id)?.name).filter(Boolean),cl=x.checklist||[],src={board:'هیئت‌مدیره',executive:'هیئت‌عامل',other:'سایر'}[x.resolutionSource]||'';
+ detailTitle.textContent=x.title;detailBody.innerHTML=`<div class="card"><div class="meta"><span class="pill blue">${typeLabel(x.type)}</span><span class="pill">${statusLabel(x.archived?'archived':x.status)}</span><span class="pill">${priorityLabel(x.priority)}</span></div><div class="meta">${x.date?jFromISO(x.date):''} ${x.time||''}</div>${peopleText(x)?`<div class="meta">افراد: ${esc(peopleText(x))}</div>`:''}${x.projectId?`<div class="meta">پروژه: ${esc(lookupProjectName(x.projectId))}${x.stageId?' • '+esc(stageName(x.projectId,x.stageId)):''}</div>`:''}${orgs.length?`<div class="meta">رکن/نهاد: ${orgs.map(esc).join('، ')}</div>`:''}</div>
+ ${x.type==='resolution'?`<div class="card"><b>مصوبه</b><div class="meta">مرجع: ${src}${x.resolutionNo?' • ردیف '+esc(x.resolutionNo):''}${x.minutesRef?' • صورتجلسه '+esc(x.minutesRef):''}</div>${x.resolutionText?`<div class="meta" style="font-size:12px;color:var(--text)">${esc(x.resolutionText)}</div>`:''}</div>`:''}
+ ${x.desc?`<div class="card"><b>شرح</b><div class="meta" style="font-size:12px;color:var(--text)">${esc(x.desc).replace(/\n/g,'<br>')}</div></div>`:''}
+ ${cl.length?`<div class="card"><b>چک‌لیست</b>${cl.map(c=>`<label style="display:flex;gap:7px;align-items:center;padding:6px 0"><input style="width:auto" type="checkbox" data-cl="${c.id}" ${c.done?'checked':''}><span>${esc(c.text)}</span></label>`).join('')}</div>`:''}
+ ${x.result||x.reason||x.nextAction?`<div class="card"><b>نتیجه / جمع‌بندی</b>${x.result?`<div class="meta" style="font-size:12px;color:var(--text)">${esc(x.result)}</div>`:''}${x.reason?`<div class="meta">علت: ${esc(x.reason)}</div>`:''}${x.nextAction?`<div class="meta">اقدام بعدی: ${esc(x.nextAction)}</div>`:''}</div>`:''}
+ <div id="detailFiles"></div><div class="actions"><button id="editActivity">ویرایش</button>${!x.archived?`<button data-st="active">باز</button><button data-st="progress">جاری</button><button data-st="waiting">منتظر دیگران</button><button data-st="deferred">موکول</button><button data-st="partial">ناقص</button><button class="ok" data-st="done">انجام شد</button><button id="archiveActivity">بایگانی</button>`:`<button id="unarchiveActivity">خروج از بایگانی</button>`}<button class="danger" id="deleteActivity">حذف</button></div>`;
+ loadFileList(x.attachments||[],detailFiles);detailModal.classList.add('show');
+ editActivity.onclick=()=>{detailModal.classList.remove('show');openActivity(x.type,x.id)};
+ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>changeStatus(x.id,b.dataset.st));
+ if(document.getElementById('archiveActivity'))archiveActivity.onclick=()=>archiveItem(x.id,true);if(document.getElementById('unarchiveActivity'))unarchiveActivity.onclick=()=>archiveItem(x.id,false);
+ deleteActivity.onclick=()=>deleteItem(x.id);document.querySelectorAll('[data-cl]').forEach(cb=>cb.onchange=()=>{const S2=state(),it=S2.items.find(i=>i.id===x.id),c=it.checklist.find(c=>c.id===cb.dataset.cl);if(c)c.done=cb.checked;save(S2);openDetail(x.id);renderAll()})
+}
+function changeStatus(id,s){const S=state(),x=S.items.find(i=>i.id===id);if(['deferred','partial','cancelled'].includes(s)&&!x.reason){const r=prompt('علت این وضعیت را ثبت کنید:');if(r===null)return;x.reason=r.trim();x.resultDate=x.resultDate||jFromISO(isoToday())}if(x.type==='resolution'&&['done','cancelled'].includes(s)&&!x.result&&!x.reason){alert('مصوبه بدون نتیجه یا علت نهایی بسته نمی‌شود.');return}x.status=s;save(S);detailModal.classList.remove('show');renderAll()}
+function archiveItem(id,val){const S=state(),x=S.items.find(i=>i.id===id);if(val&&!x.result&&!x.reason){const r=prompt('قبل از بایگانی، علت یا جمع‌بندی را ثبت کنید:');if(r===null)return;x.reason=r.trim()}x.archived=val;save(S);detailModal.classList.remove('show');renderAll()}
+function deleteItem(id){if(!confirm('آیا از حذف این فعالیت مطمئن هستید؟'))return;const S=state(),i=S.items.findIndex(x=>x.id===id);if(i>=0){S.deleted.push({...S.items[i],deletedAt:now()});S.items.splice(i,1)}save(S);detailModal.classList.remove('show');renderAll()}
+/* People */
+newPerson.onclick=()=>openPerson();peopleSearch.oninput=renderPeople;
+function openPerson(id=''){personForm.reset();personId.value=id;const p=state().people.find(x=>x.id===id);if(p){document.getElementById('personName').value=p.name;personRole.value=p.role||'';personRelation.value=p.relation||'other';personUnit.value=p.unit||'';personMobile.value=p.mobile||'';personNote.value=p.note||''}personModal.classList.add('show');dirty=false}
+personForm.addEventListener('input',()=>dirty=true);personForm.onsubmit=e=>{e.preventDefault();const S=state(),id=personId.value,obj={id:id||uid('p'),name:document.getElementById('personName').value.trim(),role:personRole.value.trim(),relation:personRelation.value,unit:personUnit.value.trim(),mobile:personMobile.value.trim(),note:personNote.value.trim(),active:id?(S.people.find(x=>x.id===id)?.active!==false):true};if(id)Object.assign(S.people.find(x=>x.id===id),obj);else S.people.push(obj);save(S);dirty=false;personModal.classList.remove('show');renderAll()}
+function openPersonDetail(id){const S=state(),p=S.people.find(x=>x.id===id),refs=S.items.filter(x=>(x.people||[]).some(a=>a.personId===id));detailTitle.textContent=p.name;detailBody.innerHTML=`<div class="card"><b>${esc(p.role||'')}</b><div class="meta">${relationLabel(p.relation)} ${p.unit?'• '+esc(p.unit):''}${p.active===false?' • غیرفعال':''}</div></div><div class="actions"><button id="editPerson">ویرایش</button><button id="togglePerson">${p.active===false?'فعال‌کردن':'غیرفعال‌کردن'}</button><button class="danger" id="deletePerson">حذف</button></div><h4>موارد مرتبط</h4>${refs.length?refs.map(card).join(''):'<div class="empty">موردی نیست.</div>'}`;detailModal.classList.add('show');bindCards();editPerson.onclick=()=>{detailModal.classList.remove('show');openPerson(id)};togglePerson.onclick=()=>{const S2=state(),pp=S2.people.find(x=>x.id===id);pp.active=pp.active===false;save(S2);detailModal.classList.remove('show');renderAll()};deletePerson.onclick=()=>{const S2=state(),n=S2.items.filter(x=>(x.people||[]).some(a=>a.personId===id)).length;if(n&&!confirm(`این فرد در ${n} فعالیت سابقه دارد. حذف کامل ممکن است تاریخچه را ناقص کند. ادامه می‌دهید؟`))return;if(!n&&!confirm('فرد حذف شود؟'))return;S2.people=S2.people.filter(x=>x.id!==id);save(S2);detailModal.classList.remove('show');renderAll()}}
+/* Projects */
+newProject.onclick=()=>openProject();projectSearch.oninput=renderProjects;addStage.onclick=()=>addStageRow();
+function addStageRow(data={}){const r=document.createElement('div');r.className='mini-row one';r.dataset.id=data.id||uid('sg');r.dataset.done=data.done?'1':'0';r.innerHTML=`<input class="stage-name" value="${esc(data.name||'')}" placeholder="نام مرحله"><button type="button" class="remove">×</button>`;projectStages.appendChild(r);r.querySelector('.remove').onclick=()=>{r.remove();dirty=true}}
+function openProject(id=''){fillCoreSelects();projectForm.reset();projectStages.innerHTML='';projectId.value=id;const p=state().projects.find(x=>x.id===id);projectOrgans.innerHTML=organBoxes(p?.organIds||[]);if(p){document.getElementById('projectName').value=p.name;projectStart.value=p.start||'';projectDue.value=p.due||'';projectStatus.value=p.status||'active';projectDesc.value=p.desc||'';p.stages.forEach(addStageRow)}else addStageRow();projectModal.classList.add('show');dirty=false}
+projectForm.addEventListener('input',()=>dirty=true);projectForm.onsubmit=e=>{e.preventDefault();const S=state(),id=projectId.value,stages=[...projectStages.children].map(r=>({id:r.dataset.id,name:r.querySelector('.stage-name').value.trim(),done:r.dataset.done==='1'})).filter(x=>x.name),organIds=[...projectOrgans.querySelectorAll('input:checked')].map(x=>x.value),obj={id:id||uid('pr'),name:document.getElementById('projectName').value.trim(),start:projectStart.value,due:projectDue.value,status:projectStatus.value,desc:projectDesc.value.trim(),stages,organIds};if(id)Object.assign(S.projects.find(x=>x.id===id),obj);else S.projects.push(obj);save(S);dirty=false;projectModal.classList.remove('show');renderAll()}
+function openProjectDetail(id){const S=state(),p=S.projects.find(x=>x.id===id),rel=S.items.filter(x=>x.projectId===id);detailTitle.textContent=p.name;detailBody.innerHTML=`<div class="card"><div class="meta">${esc(p.desc||'')}</div><div class="meta">${statusLabel(p.status)} ${p.start?'• شروع '+esc(p.start):''}${p.due?' • موعد '+esc(p.due):''}</div></div><div class="actions"><button id="editProject">ویرایش</button><button id="newProjectActivity">+ فعالیت</button><button class="danger" id="deleteProject">حذف</button></div><h4>مراحل</h4>${p.stages.map(s=>`<div class="card"><div class="row"><div class="grow"><b>${s.done?'✓ ':''}${esc(s.name)}</b><div class="meta">${fa(rel.filter(x=>x.stageId===s.id).length)} فعالیت</div></div><button class="secondary" data-stage-toggle="${s.id}">${s.done?'بازگشایی':'تکمیل'}</button><button class="secondary" data-stage-add="${s.id}">+ فعالیت</button></div>${rel.filter(x=>x.stageId===s.id).map(card).join('')}</div>`).join('')||'<div class="empty">مرحله‌ای نیست.</div>'}`;detailModal.classList.add('show');bindCards();editProject.onclick=()=>{detailModal.classList.remove('show');openProject(id)};newProjectActivity.onclick=()=>{detailModal.classList.remove('show');openActivity('task');setTimeout(()=>{aProject.value=id;updateStages()},0)};deleteProject.onclick=()=>{const S2=state(),n=S2.items.filter(x=>x.projectId===id).length;if(n&&!confirm(`این پروژه ${n} فعالیت مرتبط دارد. حذف پروژه ارتباط آنها را ناقص می‌کند. ادامه می‌دهید؟`))return;if(!n&&!confirm('پروژه حذف شود؟'))return;S2.projects=S2.projects.filter(x=>x.id!==id);save(S2);detailModal.classList.remove('show');renderAll()};document.querySelectorAll('[data-stage-toggle]').forEach(b=>b.onclick=()=>{const S2=state(),pp=S2.projects.find(x=>x.id===id),s=pp.stages.find(s=>s.id===b.dataset.stageToggle);s.done=!s.done;save(S2);openProjectDetail(id);renderAll()});document.querySelectorAll('[data-stage-add]').forEach(b=>b.onclick=()=>{detailModal.classList.remove('show');openActivity('task');setTimeout(()=>{aProject.value=id;updateStages(b.dataset.stageAdd)},0)})}
+/* Specials */
+newSpecial.onclick=()=>openSpecial();addSpecialPerson.onclick=()=>addSpecialRow();
+function addSpecialRow(data={}){const S=state(),r=document.createElement('div');r.className='card';r.innerHTML=`<div class="form-grid"><select class="sp-person"><option value="">شخص</option>${S.people.filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><input class="sp-role" placeholder="نقش"><div class="full"><input class="sp-task" placeholder="وظیفه"></div></div><button type="button" class="secondary sp-remove">حذف نفر</button>`;specialPeople.appendChild(r);r.querySelector('.sp-person').value=data.personId||'';r.querySelector('.sp-role').value=data.role||'';r.querySelector('.sp-task').value=data.task||'';r.querySelector('.sp-remove').onclick=()=>r.remove()}
+function openSpecial(id=''){fillCoreSelects();specialForm.reset();specialPeople.innerHTML='';specialId.value=id;const s=state().specials.find(x=>x.id===id);if(s){specialTitle.value=s.title;specialIssuer.value=s.issuerId||'';specialPriority.value=s.priority;specialStart.value=s.start||'';specialDue.value=s.due||'';specialDesc.value=s.desc||'';specialStatus.value=s.status;(s.people||[]).forEach(addSpecialRow)}else addSpecialRow();specialModal.classList.add('show');dirty=false}
+specialForm.addEventListener('input',()=>dirty=true);specialForm.onsubmit=e=>{e.preventDefault();const S=state(),id=specialId.value,people=[...specialPeople.children].map(r=>({personId:r.querySelector('.sp-person').value,role:r.querySelector('.sp-role').value.trim(),task:r.querySelector('.sp-task').value.trim()})).filter(x=>x.personId||x.task),obj={id:id||uid('sp'),title:specialTitle.value.trim(),issuerId:specialIssuer.value,priority:specialPriority.value,start:specialStart.value,due:specialDue.value,desc:specialDesc.value.trim(),status:specialStatus.value,people};if(id)Object.assign(S.specials.find(x=>x.id===id),obj);else S.specials.push(obj);save(S);dirty=false;specialModal.classList.remove('show');renderAll()}
+function openSpecialDetail(id){const S=state(),s=S.specials.find(x=>x.id===id);detailTitle.textContent=s.title;detailBody.innerHTML=`<div class="card"><div class="meta">دستوردهنده: ${esc(lookupPersonName(s.issuerId)||'—')} • ${statusLabel(s.status)}</div><div class="meta">${esc(s.desc||'')}</div></div>${(s.people||[]).map(p=>`<div class="card"><b>${esc(lookupPersonName(p.personId)||'')}</b><div class="meta">${esc(p.role||'')} • ${esc(p.task||'')}</div></div>`).join('')}<div class="actions"><button id="editSpecial">ویرایش</button><button class="danger" id="deleteSpecial">حذف</button></div>`;detailModal.classList.add('show');editSpecial.onclick=()=>{detailModal.classList.remove('show');openSpecial(id)};deleteSpecial.onclick=()=>{if(!confirm('امر ویژه حذف شود؟'))return;const S2=state();S2.specials=S2.specials.filter(x=>x.id!==id);save(S2);detailModal.classList.remove('show');renderAll()}}
+/* Organs */
+organsBtn.onclick=()=>{organsModal.classList.add('show');renderOrganManager()};addOrgan.onclick=()=>{const n=newOrgan.value.trim();if(!n)return;const S=state();S.organs.push({id:uid('o'),name:n,active:true});save(S);newOrgan.value='';renderOrganManager();renderAll()}
+function renderOrganManager(){const S=state();organManager.innerHTML=S.organs.map(o=>`<div class="entity-row"><input data-oname="${o.id}" value="${esc(o.name)}"><button class="secondary" data-otoggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-odel="${o.id}">×</button></div>`).join('');document.querySelectorAll('[data-oname]').forEach(i=>i.onchange=()=>{const S2=state(),o=S2.organs.find(x=>x.id===i.dataset.oname);o.name=i.value.trim();save(S2);renderAll()});document.querySelectorAll('[data-otoggle]').forEach(b=>b.onclick=()=>{const S2=state(),o=S2.organs.find(x=>x.id===b.dataset.otoggle);o.active=o.active===false;save(S2);renderOrganManager();renderAll()});document.querySelectorAll('[data-odel]').forEach(b=>b.onclick=()=>{const S2=state(),id=b.dataset.odel,used=S2.items.some(x=>(x.organIds||[]).includes(id))||S2.projects.some(p=>(p.organIds||[]).includes(id));if(used){alert('این رکن/نهاد در سوابق استفاده شده است؛ برای حفظ تاریخچه آن را غیرفعال کنید.');return}if(confirm('حذف شود؟')){S2.organs=S2.organs.filter(x=>x.id!==id);save(S2);renderOrganManager();renderAll()}})}
+/* Calendar */
+function renderCalendar(){let n=new Date(),bj=toJalali(n),total=bj.jy*12+bj.jm-1+calOffset,jy=Math.floor(total/12),jm=mod(total,12)+1;if(jm<=0){jm+=12;jy--}calTitle.textContent=`${faMonths[jm-1]} ${fa(jy)}`;let g=toGregorian(jy,jm,1),fd=new Date(g.gy,g.gm-1,g.gd),start=(fd.getDay()+1)%7,days=jm<=6?31:jm<=11?30:(jalCal(jy).leap===0?30:29),out=['ش','ی','د','س','چ','پ','ج'].map(h=>`<div class="cal head">${h}</div>`).join(''),S=state(),tj=toJalali(n);for(let i=0;i<start;i++)out+='<div class="cal blank"></div>';for(let d=1;d<=days;d++){let gg=toGregorian(jy,jm,d),dt=new Date(gg.gy,gg.gm-1,gg.gd),iso=`${gg.gy}-${pad(gg.gm)}-${pad(gg.gd)}`,its=S.items.filter(x=>x.date===iso&&!x.archived&&!['done','cancelled'].includes(x.status)),cls='';if(tj.jy===jy&&tj.jm===jm&&tj.jd===d)cls+=' today';if(selectedISO===iso)cls+=' selected';if(dt.getDay()===5)cls+=' holiday';let pc=its.some(x=>x.priority==='urgent')?'danger':its.some(x=>x.priority==='high')?'warn':'';out+=`<div class="cal${cls}" data-day="${iso}"><div class="gd">${gg.gd}</div><div class="jd">${fa(d)}</div><div class="hd">${fa(hijriDay(dt))}</div>${its.length?`<div class="markers"><span class="marker ${pc}"></span></div>`:''}</div>`}calendarGrid.innerHTML=out;document.querySelectorAll('[data-day]').forEach(e=>e.onclick=()=>selectDay(e.dataset.day));if(!selectedISO)selectedISO=isoToday();selectDay(selectedISO,false)}
+function selectDay(iso,re=true){selectedISO=iso;const arr=state().items.filter(x=>x.date===iso&&!x.archived);dayList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">موردی ثبت نشده است.</div>';bindCards();if(re)renderCalendar()}
+prevMonth.onclick=()=>{calOffset--;renderCalendar()};nextMonth.onclick=()=>{calOffset++;renderCalendar()};addForDay.onclick=()=>openActivity('task','',selectedISO);
+/* Datepicker */
+document.addEventListener('click',e=>{if(e.target.classList.contains('jalali-date'))openDatePicker(e.target)});
+function openDatePicker(inp){dateTarget=inp;let m=inp.value.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(m){jpYear=+m[1];jpMonth=+m[2]}else{let j=toJalali(new Date());jpYear=j.jy;jpMonth=j.jm}renderDatePicker();dateModal.classList.add('show')}
+function renderDatePicker(){jpTitle.textContent=`${faMonths[jpMonth-1]} ${fa(jpYear)}`;let g=toGregorian(jpYear,jpMonth,1),fd=new Date(g.gy,g.gm-1,g.gd),start=(fd.getDay()+1)%7,days=jpMonth<=6?31:jpMonth<=11?30:(jalCal(jpYear).leap===0?30:29),tj=toJalali(new Date()),out=['ش','ی','د','س','چ','پ','ج'].map(x=>`<div class="jp-week">${x}</div>`).join('');for(let i=0;i<start;i++)out+='<div></div>';for(let d=1;d<=days;d++){let gg=toGregorian(jpYear,jpMonth,d),dt=new Date(gg.gy,gg.gm-1,gg.gd),v=`${jpYear}/${pad(jpMonth)}/${pad(d)}`,cls='';if(tj.jy===jpYear&&tj.jm===jpMonth&&tj.jd===d)cls+=' today';if(dateTarget?.value===v)cls+=' selected';if(dt.getDay()===5)cls+=' holiday';out+=`<button type="button" class="jp-cell${cls}" data-j="${v}">${fa(d)}</button>`}jpGrid.innerHTML=out;document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{dateTarget.value=b.dataset.j;dirty=true;dateModal.classList.remove('show')})}
+jpPrev.onclick=()=>{jpMonth--;if(jpMonth<1){jpMonth=12;jpYear--}renderDatePicker()};jpNext.onclick=()=>{jpMonth++;if(jpMonth>12){jpMonth=1;jpYear++}renderDatePicker()};jpToday.onclick=()=>{let j=toJalali(new Date());dateTarget.value=`${j.jy}/${pad(j.jm)}/${pad(j.jd)}`;dirty=true;dateModal.classList.remove('show')};jpTomorrow.onclick=()=>{let d=new Date();d.setDate(d.getDate()+1);let j=toJalali(d);dateTarget.value=`${j.jy}/${pad(j.jm)}/${pad(j.jd)}`;dirty=true;dateModal.classList.remove('show')};jpClear.onclick=()=>{dateTarget.value='';dirty=true;dateModal.classList.remove('show')};closeDate.onclick=()=>dateModal.classList.remove('show');
+/* Voice */
+document.querySelectorAll('[data-mic]').forEach(b=>b.onclick=()=>voiceToText(b.dataset.mic));function voiceToText(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('تبدیل گفتار به متن در این مرورگر در دسترس نیست. در نسخه اندروید از سرویس بومی گوشی استفاده خواهد شد.');return}try{const r=new SR();r.lang='fa-IR';r.interimResults=false;r.onresult=e=>{const t=document.getElementById(id);t.value+=(t.value?' ':'')+e.results[0][0].transcript;dirty=true};r.onerror=()=>alert('دسترسی یا سرویس تشخیص گفتار در دسترس نیست.');r.start()}catch{alert('میکروفن در این محیط قابل استفاده نیست.')}}
+/* Files via IndexedDB */
+const DB='workDeskFilesV6';function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function saveFile(file){const db=await openDB(),id=uid('f');await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({id,name:file.name,type:file.type,size:file.size,blob:file,createdAt:now()});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});return id}
+async function getFile(id){const db=await openDB();return await new Promise((res,rej)=>{const r=db.transaction('files').objectStore('files').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function renderFileMeta(){aFileList.innerHTML='';for(const id of attachmentIds){const f=await getFile(id);if(f)aFileList.innerHTML+=`<div class="attach"><span class="attach-name">${esc(f.name)}</span><span>${Math.round(f.size/1024)} KB</span></div>`}}
+async function loadFileList(ids,box){box.innerHTML='';for(const id of ids){const f=await getFile(id);if(!f)continue;const row=document.createElement('div');row.className='attach';row.innerHTML=`<span class="attach-name">${esc(f.name)}</span><button class="secondary">باز کردن</button>`;row.querySelector('button').onclick=()=>{const u=URL.createObjectURL(f.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};box.appendChild(row)}}
+docsBtn.onclick=async()=>{docsModal.classList.add('show');docsList.innerHTML='در حال بارگذاری...';const db=await openDB(),r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>docsList.innerHTML=r.result.length?r.result.map(f=>`<div class="attach"><span class="attach-name">${esc(f.name)}</span><span>${Math.round(f.size/1024)} KB</span></div>`).join(''):'<div class="empty">سندی ذخیره نشده است.</div>'}
+/* Backup / restore */
+backupBtn.onclick=()=>{const payload={schemaVersion:6,exportedAt:now(),data:state()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daftar-kar-backup-v6-${isoToday()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+restoreBtn.onclick=()=>{restoreInput.value='';restoreInput.click()};
+restoreInput.onchange=async()=>{const f=restoreInput.files?.[0];if(!f)return;try{const txt=await f.text();const parsed=JSON.parse(txt);const raw=parsed?.data&&typeof parsed.data==='object'?parsed.data:parsed;if(!raw||typeof raw!=='object')throw new Error('invalid');const migrated=migrate(raw);if(!confirm('نسخه پشتیبان خوانده شد. اطلاعات فعلی با این نسخه جایگزین شود؟'))return;save(migrated);renderAll();alert('بازیابی با موفقیت انجام شد.')}catch(err){alert('بازیابی انجام نشد. فایل انتخاب‌شده معتبر نیست یا ساختار آن قابل خواندن نیست.')}}
+/* filters/dashboard */
+dashChips.querySelectorAll('button').forEach(b=>b.onclick=()=>{dashChips.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');dashMode=b.dataset.dash;renderDashboard()});dashSearch.oninput=renderDashboard;
+[fType,fStatus,fPriority,fPerson,fProject,fOrgan].forEach(x=>x.onchange=renderList);listSearch.oninput=renderList;if(typeof clearFilters!=='undefined'&&clearFilters)clearFilters.onclick=()=>{fType.value='';fStatus.value='';fPriority.value='';fPerson.value='';fProject.value='';fOrgan.value='';listSearch.value='';renderList()};
+historyBtn.onclick=()=>switchView('historyView');backHistory.onclick=()=>switchView('moreView');historySearch.oninput=renderHistory;
+/* close protection */
+function safeClose(id){if(dirty&&!confirm('تغییرات ذخیره نشده است. خارج می‌شوید؟'))return;dirty=false;document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>safeClose(b.dataset.close));window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+fillCoreSelects();renderAll();
+</script>
+
+<script>
+/* ===== VERSION 7 OVERRIDES ===== */
+const V7_FONT_KEY='workDeskFontScaleV7';
+function v7Settings(S){
+ if(!S.settings)S.settings={};
+ if(!Array.isArray(S.settings.statuses))S.settings.statuses=[
+  {id:'active',name:'باز',active:true},{id:'progress',name:'جاری / در حال انجام',active:true},
+  {id:'waiting',name:'منتظر دیگران',active:true},{id:'deferred',name:'موکول‌شده',active:true},
+  {id:'partial',name:'ناقص انجام‌شده',active:true},{id:'done',name:'انجام‌شده',active:true},
+  {id:'cancelled',name:'لغوشده',active:true},{id:'archived',name:'بایگانی',active:true}
+ ];
+ if(!Array.isArray(S.settings.priorities))S.settings.priorities=[
+  {id:'normal',name:'عادی',color:'#607d8b',active:true},
+  {id:'high',name:'مهم',color:'#e26d2f',active:true},
+  {id:'urgent',name:'فوری',color:'#c62828',active:true}
+ ];
+ return S;
+}
+const v7OldMigrate=migrate;
+migrate=function(raw){return v7Settings(v7OldMigrate(raw))};
+save(v7Settings(state()));
+
+function v7StatusDef(id){return state().settings.statuses.find(x=>x.id===id)}
+function v7PriorityDef(id){return state().settings.priorities.find(x=>x.id===id)}
+statusLabel=function(id){return v7StatusDef(id)?.name||({paused:'متوقف'}[id]||id||'')};
+priorityLabel=function(id){return v7PriorityDef(id)?.name||id||''};
+
+function v7PopulateDynamicSelects(){
+ const S=state(),statuses=S.settings.statuses.filter(x=>x.active!==false),priorities=S.settings.priorities.filter(x=>x.active!==false);
+ const keepStatus=aStatus?.value||'',keepPriority=aPriority?.value||'',fs=fStatus?.value||'',fp=fPriority?.value||'';
+ if(aStatus)aStatus.innerHTML=statuses.filter(x=>x.id!=='archived').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ if(aPriority)aPriority.innerHTML=priorities.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ if(fStatus)fStatus.innerHTML='<option value="">همه وضعیت‌ها</option>'+statuses.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ if(fPriority)fPriority.innerHTML='<option value="">همه اهمیت‌ها</option>'+priorities.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ if(keepStatus&&[...aStatus.options].some(o=>o.value===keepStatus))aStatus.value=keepStatus;
+ if(keepPriority&&[...aPriority.options].some(o=>o.value===keepPriority))aPriority.value=keepPriority;
+ if(fs&&[...fStatus.options].some(o=>o.value===fs))fStatus.value=fs;
+ if(fp&&[...fPriority.options].some(o=>o.value===fp))fPriority.value=fp;
+}
+const v7OldFillCore=fillCoreSelects;
+fillCoreSelects=function(){v7OldFillCore();v7PopulateDynamicSelects()};
+
+card=function(x){
+ const S=state(),stat=x.archived?'archived':x.status,orgs=(x.organIds||[]).map(id=>S.organs.find(o=>o.id===id)?.name).filter(Boolean),cl=x.checklist||[],done=cl.filter(c=>c.done).length;
+ const pd=v7PriorityDef(x.priority)||{name:priorityLabel(x.priority),color:'#607d8b'};
+ return`<div class="card clickable" data-item="${x.id}">
+  <div class="row"><span class="priority-dot" style="background:${esc(pd.color||'#607d8b')}"></span><div class="grow">
+   <div class="title">${esc(x.title)}</div>
+   <div class="meta"><span class="pill blue">${typeLabel(x.type)}</span><span class="pill">${esc(statusLabel(stat))}</span><span class="pill" style="background:${esc(pd.color||'#607d8b')}18;color:${esc(pd.color||'#607d8b')};border:1px solid ${esc(pd.color||'#607d8b')}55">${esc(pd.name||'')}</span></div>
+   <div class="meta">${[x.date?jFromISO(x.date):'',x.time||'',peopleText(x)?'👤 '+peopleText(x):'',x.projectId?'◫ '+lookupProjectName(x.projectId):'',x.stageId?'مرحله: '+stageName(x.projectId,x.stageId):''].filter(Boolean).join(' • ')}</div>
+   ${orgs.length?`<div class="meta">رکن/نهاد: ${orgs.map(esc).join('، ')}</div>`:''}
+   ${cl.length?`<div class="meta">چک‌لیست: ${fa(done)}/${fa(cl.length)}</div>`:''}
+  </div></div>
+ </div>`;
+};
+
+renderDashboard=function(){
+ fillCoreSelects();
+ const S=state(),q=(dashSearch.value||'').trim().toLowerCase();let arr=[...S.items];
+ if(fType.value)arr=arr.filter(x=>x.type===fType.value);
+ if(fStatus.value)arr=arr.filter(x=>(x.archived?'archived':x.status)===fStatus.value);else arr=arr.filter(x=>!x.archived);
+ if(fPriority.value)arr=arr.filter(x=>x.priority===fPriority.value);
+ if(fPerson.value)arr=arr.filter(x=>(x.people||[]).some(p=>p.personId===fPerson.value));
+ if(fProject.value)arr=arr.filter(x=>x.projectId===fProject.value);
+ if(fOrgan.value)arr=arr.filter(x=>(x.organIds||[]).includes(fOrgan.value));
+ if(q)arr=arr.filter(x=>{
+   const orgs=(x.organIds||[]).map(id=>S.organs.find(o=>o.id===id)?.name).join(' ');
+   return`${x.title} ${x.desc||''} ${x.result||''} ${peopleText(x)} ${lookupProjectName(x.projectId)} ${orgs}`.toLowerCase().includes(q)
+ });
+ arr.sort((a,b)=>{
+   const aa=a.date||'9999-99-99',bb=b.date||'9999-99-99';
+   if(aa!==bb)return aa.localeCompare(bb);return(a.time||'').localeCompare(b.time||'')
+ });
+ dashTitle.textContent='فعالیت‌ها';dashCount.textContent=`${fa(arr.length)} مورد`;
+ dashboardList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">موردی با این فیلترها پیدا نشد.</div>';bindCards()
+};
+renderList=function(){renderDashboard()};
+renderAll=function(){renderDashboard();renderPeople();renderProjects();renderSpecials();renderHistory();renderCalendar()};
+
+[fType,fStatus,fPriority,fPerson,fProject,fOrgan].forEach(el=>el.onchange=renderDashboard);
+dashSearch.oninput=renderDashboard;
+clearDashboardFilters.onclick=()=>{fType.value='';fStatus.value='';fPriority.value='';fPerson.value='';fProject.value='';fOrgan.value='';dashSearch.value='';renderDashboard()};
+
+/* + Activity: project */
+document.querySelector('[data-project-new]').onclick=()=>{addMenu.classList.remove('show');openProject()};
+
+/* font control */
+const scales=[.90,1,1.15,1.30];let fontScale=Number(localStorage.getItem(V7_FONT_KEY)||1);
+function applyFont(){document.documentElement.style.setProperty('--user-font-scale',fontScale);fontBtn.title=`اندازه نوشته ${Math.round(fontScale*100)}٪`}
+applyFont();
+fontBtn.onclick=()=>{let i=scales.findIndex(x=>Math.abs(x-fontScale)<.01);fontScale=scales[(i+1)%scales.length];localStorage.setItem(V7_FONT_KEY,fontScale);applyFont()};
+
+/* base data */
+function showBasePane(name){
+ document.querySelectorAll('.base-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.base===name));
+ document.querySelectorAll('.base-pane').forEach(p=>p.classList.remove('active'));
+ document.getElementById('base'+name.charAt(0).toUpperCase()+name.slice(1)).classList.add('active')
+}
+baseTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>showBasePane(b.dataset.base));
+baseDataBtn.onclick=()=>{renderBaseData();baseDataModal.classList.add('show')};
+baseAddPerson.onclick=()=>{baseDataModal.classList.remove('show');openPerson()};
+function renderBaseData(){
+ const S=state();
+ basePeopleList.innerHTML=S.people.map(p=>`<div class="base-row"><input value="${esc(p.name)}" data-bp-name="${p.id}"><button class="secondary" data-bp-toggle="${p.id}">${p.active===false?'○':'✓'}</button><button class="remove" data-bp-del="${p.id}">×</button></div>`).join('')||'<div class="empty">فردی تعریف نشده است.</div>';
+ baseOrganList.innerHTML=S.organs.map(o=>`<div class="base-row"><input value="${esc(o.name)}" data-bo-name="${o.id}"><button class="secondary" data-bo-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-bo-del="${o.id}">×</button></div>`).join('');
+ baseStatusList.innerHTML=S.settings.statuses.map(o=>`<div class="base-row"><input value="${esc(o.name)}" data-bs-name="${o.id}"><button class="secondary" data-bs-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-bs-del="${o.id}">×</button></div>`).join('');
+ basePriorityList.innerHTML=S.settings.priorities.map(o=>`<div class="base-row priority"><input value="${esc(o.name)}" data-br-name="${o.id}"><input type="color" value="${esc(o.color||'#607d8b')}" data-br-color="${o.id}"><button class="secondary" data-br-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-br-del="${o.id}">×</button></div>`).join('');
+ document.querySelectorAll('[data-bp-name]').forEach(i=>i.onchange=()=>{const X=state(),p=X.people.find(x=>x.id===i.dataset.bpName);p.name=i.value.trim();save(X);renderAll()});
+ document.querySelectorAll('[data-bp-toggle]').forEach(b=>b.onclick=()=>{const X=state(),p=X.people.find(x=>x.id===b.dataset.bpToggle);p.active=p.active===false;save(X);renderBaseData();renderAll()});
+ document.querySelectorAll('[data-bp-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.bpDel,n=X.items.filter(x=>(x.people||[]).some(p=>p.personId===id)).length;if(n&&!confirm(`این فرد در ${n} فعالیت سابقه دارد. حذف کامل تاریخچه را ناقص می‌کند. ادامه می‌دهید؟`))return;if(!n&&!confirm('فرد حذف شود؟'))return;X.people=X.people.filter(x=>x.id!==id);save(X);renderBaseData();renderAll()});
+ document.querySelectorAll('[data-bo-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.organs.find(x=>x.id===i.dataset.boName);o.name=i.value.trim();save(X);renderAll()});
+ document.querySelectorAll('[data-bo-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.organs.find(x=>x.id===b.dataset.boToggle);o.active=o.active===false;save(X);renderBaseData();renderAll()});
+ document.querySelectorAll('[data-bo-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.boDel,used=X.items.some(x=>(x.organIds||[]).includes(id))||X.projects.some(p=>(p.organIds||[]).includes(id));if(used){alert('این رکن/نهاد سابقه دارد؛ آن را غیرفعال کنید.');return}if(confirm('حذف شود؟')){X.organs=X.organs.filter(x=>x.id!==id);save(X);renderBaseData();renderAll()}});
+ document.querySelectorAll('[data-bs-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.settings.statuses.find(x=>x.id===i.dataset.bsName);o.name=i.value.trim();save(X);renderAll()});
+ document.querySelectorAll('[data-bs-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.settings.statuses.find(x=>x.id===b.dataset.bsToggle);o.active=o.active===false;save(X);renderBaseData();renderAll()});
+ document.querySelectorAll('[data-bs-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.bsDel,used=X.items.some(x=>x.status===id);if(used){alert('این وضعیت در سوابق استفاده شده است؛ آن را غیرفعال کنید.');return}if(confirm('وضعیت حذف شود؟')){X.settings.statuses=X.settings.statuses.filter(x=>x.id!==id);save(X);renderBaseData();renderAll()}});
+ document.querySelectorAll('[data-br-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===i.dataset.brName);o.name=i.value.trim();save(X);renderAll()});
+ document.querySelectorAll('[data-br-color]').forEach(i=>i.oninput=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===i.dataset.brColor);o.color=i.value;save(X);renderAll()});
+ document.querySelectorAll('[data-br-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===b.dataset.brToggle);o.active=o.active===false;save(X);renderBaseData();renderAll()});
+ document.querySelectorAll('[data-br-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.brDel,used=X.items.some(x=>x.priority===id);if(used){alert('این سطح اهمیت در سوابق استفاده شده است؛ آن را غیرفعال کنید.');return}if(confirm('سطح اهمیت حذف شود؟')){X.settings.priorities=X.settings.priorities.filter(x=>x.id!==id);save(X);renderBaseData();renderAll()}});
+}
+baseAddOrgan.onclick=()=>{const n=baseNewOrgan.value.trim();if(!n)return;const X=state();X.organs.push({id:uid('o'),name:n,active:true});save(X);baseNewOrgan.value='';renderBaseData();renderAll()};
+baseAddStatus.onclick=()=>{const n=baseNewStatus.value.trim();if(!n)return;const X=state();X.settings.statuses.push({id:uid('st'),name:n,active:true});save(X);baseNewStatus.value='';renderBaseData();renderAll()};
+baseAddPriority.onclick=()=>{const n=baseNewPriority.value.trim();if(!n)return;const X=state();X.settings.priorities.push({id:uid('pry'),name:n,color:'#607d8b',active:true});save(X);baseNewPriority.value='';renderBaseData();renderAll()};
+
+/* project deletion: safely detach related activities */
+const v7OpenProjectDetail=openProjectDetail;
+openProjectDetail=function(id){
+ v7OpenProjectDetail(id);
+ if(!document.getElementById('deleteProject'))return;
+ deleteProject.onclick=()=>{
+   const X=state(),rel=X.items.filter(x=>x.projectId===id);
+   const msg=rel.length?`این پروژه ${rel.length} فعالیت مرتبط دارد. با حذف پروژه، خود فعالیت‌ها باقی می‌مانند ولی ارتباطشان با پروژه پاک می‌شود. ادامه می‌دهید؟`:'پروژه حذف شود؟';
+   if(!confirm(msg))return;
+   rel.forEach(x=>{x.projectId='';x.stageId=''});
+   X.projects=X.projects.filter(x=>x.id!==id);save(X);detailModal.classList.remove('show');renderAll()
+ }
+};
+
+/* exit/back guard */
+let v7AllowExit=false;
+try{history.replaceState({v7base:true},'',location.href);history.pushState({v7guard:true},'',location.href)}catch{}
+function v7ExitConfirm(){
+ const msg=dirty?'تغییرات ذخیره‌نشده دارید. آیا با این حال از برنامه خارج می‌شوید؟':'آیا می‌خواهید از برنامه خارج شوید؟';
+ return confirm(msg)
+}
+window.addEventListener('popstate',()=>{
+ if(v7AllowExit)return;
+ if(v7ExitConfirm()){v7AllowExit=true;try{history.back()}catch{}}
+ else{try{history.pushState({v7guard:true},'',location.href)}catch{}}
+});
+exitTop.onclick=()=>{if(!v7ExitConfirm())return;v7AllowExit=true;try{window.close()}catch{};setTimeout(()=>{if(!document.hidden)alert('خروج تأیید شد. برای بستن کامل برنامه، این صفحه را ببندید.')},80)};
+
+/* rebind existing handlers and final render */
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+fillCoreSelects();renderAll();
+</script>
+
+
+<script>
+/* ===== VERSION 8: stability + compact dashboard + back handling ===== */
+// compact activity cards: title + one concise metadata line; details remain on tap
+card=function(x){
+ const S=state(),stat=x.archived?'archived':x.status,pd=v7PriorityDef(x.priority)||{name:priorityLabel(x.priority),color:'#607d8b'};
+ const date=x.date?jFromISO(x.date):'';
+ const pieces=[typeLabel(x.type),statusLabel(stat),pd.name,date,x.time||''].filter(Boolean);
+ return `<div class="card compact-card clickable" style="--item-color:${esc(pd.color||'#607d8b')}" data-item="${x.id}">
+   <div class="title">${esc(x.title)}</div>
+   <div class="compact-meta"><span class="mini">${esc(pieces[0]||'')}</span><span class="mini">${esc(pieces[1]||'')}</span><span class="mini priority-mini" style="color:${esc(pd.color||'#607d8b')}">${esc(pieces[2]||'')}</span>${date?`<span>${esc(date)}</span>`:''}${x.time?`<span>• ${esc(x.time)}</span>`:''}</div>
+ </div>`;
+};
+
+// project form: use explicit DOM references; save and close reliably
+openProject=function(id=''){
+ fillCoreSelects();projectForm.reset();projectStages.innerHTML='';projectId.value=id;
+ const p=state().projects.find(x=>x.id===id);projectOrgans.innerHTML=organBoxes(p?.organIds||[]);
+ if(p){
+  document.getElementById('projectName').value=p.name||'';projectStart.value=p.start||'';projectDue.value=p.due||'';projectStatus.value=p.status||'active';projectDesc.value=p.desc||'';(p.stages||[]).forEach(addStageRow)
+ }else addStageRow();
+ projectModal.classList.add('show');dirty=false;
+};
+projectForm.onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const S=state(),id=projectId.value;
+  const name=document.getElementById('projectName').value.trim();if(!name){alert('عنوان پروژه را وارد کنید.');return}
+  const stages=[...projectStages.children].map(r=>({id:r.dataset.id,name:r.querySelector('.stage-name').value.trim(),done:r.dataset.done==='1'})).filter(x=>x.name);
+  const organIds=[...projectOrgans.querySelectorAll('input:checked')].map(x=>x.value);
+  const obj={id:id||uid('pr'),name,start:projectStart.value,due:projectDue.value,status:projectStatus.value,desc:projectDesc.value.trim(),stages,organIds};
+  if(id){const target=S.projects.find(x=>x.id===id);if(target)Object.assign(target,obj);else S.projects.push(obj)}else S.projects.push(obj);
+  save(S);dirty=false;projectModal.classList.remove('show');renderAll();switchView('projectView')
+ }catch(err){console.error(err);alert('ذخیره پروژه انجام نشد. لطفاً دوباره تلاش کنید.')}
+};
+cancelProject.onclick=()=>safeClose('projectModal');
+
+// explicit person input references as well
+openPerson=function(id=''){
+ personForm.reset();personId.value=id;const p=state().people.find(x=>x.id===id);
+ if(p){document.getElementById('personName').value=p.name||'';personRole.value=p.role||'';personRelation.value=p.relation||'other';personUnit.value=p.unit||'';personMobile.value=p.mobile||'';personNote.value=p.note||''}
+ personModal.classList.add('show');dirty=false
+};
+personForm.onsubmit=e=>{
+ e.preventDefault();const S=state(),id=personId.value,name=document.getElementById('personName').value.trim();if(!name)return;
+ const obj={id:id||uid('p'),name,role:personRole.value.trim(),relation:personRelation.value,unit:personUnit.value.trim(),mobile:personMobile.value.trim(),note:personNote.value.trim(),active:id?(S.people.find(x=>x.id===id)?.active!==false):true};
+ if(id){const t=S.people.find(x=>x.id===id);if(t)Object.assign(t,obj)}else S.people.push(obj);save(S);dirty=false;personModal.classList.remove('show');renderAll();if(baseDataModal.classList.contains('show'))renderBaseData()
+};
+
+// back hierarchy: close modal -> dashboard -> ask once to exit app
+function topOpenModal(){return [...document.querySelectorAll('.modal.show')].reverse().find(m=>m.id!=='dateModal')||document.querySelector('.modal.show')}
+function currentView(){return document.querySelector('.view.active')?.id||'dashboardView'}
+let v8HandlingBack=false,v8Leaving=false;
+function rearmBack(){if(v8Leaving)return;try{history.pushState({v8guard:true},'',location.href)}catch{}}
+try{history.replaceState({v8base:true},'',location.href);history.pushState({v8guard:true},'',location.href)}catch{}
+// neutralize old v7 listener by making its allow flag true; v8 owns back behavior
+try{v7AllowExit=true}catch{}
+window.addEventListener('popstate',()=>{
+ if(v8Leaving||v8HandlingBack)return;v8HandlingBack=true;
+ const modal=topOpenModal();
+ if(modal){
+   if(dirty&&!confirm('تغییرات ذخیره نشده است. خارج می‌شوید؟')){rearmBack();v8HandlingBack=false;return}
+   dirty=false;modal.classList.remove('show');rearmBack();v8HandlingBack=false;return
+ }
+ if(currentView()!=='dashboardView'){
+   switchView('dashboardView');rearmBack();v8HandlingBack=false;return
+ }
+ if(confirm('آیا می‌خواهید از برنامه خارج شوید؟')){
+   v8Leaving=true;location.replace('about:blank');return
+ }
+ rearmBack();v8HandlingBack=false
+},true);
+exitTop.onclick=()=>{
+ if(dirty&&!confirm('تغییرات ذخیره‌نشده دارید. آیا با این حال از برنامه خارج می‌شوید؟'))return;
+ if(!dirty&&!confirm('آیا می‌خواهید از برنامه خارج شوید؟'))return;
+ v8Leaving=true;location.replace('about:blank')
+};
+
+// base-data X always closes; no dead-end modal
+const baseClose=document.querySelector('[data-close="baseDataModal"]');if(baseClose)baseClose.onclick=()=>safeClose('baseDataModal');
+
+// final compact dashboard render
+renderAll();
+</script>
+
+
+<script>
+/* ===== VERSION 9: دفتر من / work-personal / configurable dashboard ===== */
+const V9_WS_KEY='daftarManWorkspaceV9', V9_VIEW_KEY='daftarManCardModeV9';
+let v9Workspace=localStorage.getItem(V9_WS_KEY)||'work';
+let v9CardMode=localStorage.getItem(V9_VIEW_KEY)||'compact';
+let v9Filters={type:[],priority:[],project:[],status:[],person:[],organ:[]};
+let v9FilterEditing='';
+
+const v9BaseMigrate=migrate;
+function v9Ensure(S){
+  S=v9BaseMigrate(S); if(!S.settings)S.settings={};
+  if(!Array.isArray(S.settings.topics))S.settings.topics=[
+    {id:'task',name:'کار',color:'#3f6fb6',active:true},{id:'event',name:'جلسه',color:'#7b5bb5',active:true},
+    {id:'follow',name:'پیگیری',color:'#0f8b8d',active:true},{id:'instruction',name:'دستور',color:'#8a6d3b',active:true},
+    {id:'resolution',name:'مصوبه',color:'#7a4c8e',active:true},{id:'note',name:'یادداشت',color:'#607d8b',active:true},
+    {id:'special',name:'ویژه',color:'#b7791f',active:true}
+  ];
+  S.settings.statuses.forEach((x,i)=>{if(!x.color)x.color=['#4f6d7a','#2f80ed','#8e5ea2','#b7791f','#c27d2c','#2e7d32','#757575','#546e7a'][i%8]});
+  S.people.forEach((p,i)=>{if(!p.color)p.color=['#546e7a','#5c6bc0','#00897b','#8d6e63','#7e57c2','#039be5'][i%6]});
+  S.items.forEach(x=>{if(!x.workspace)x.workspace='work'});
+  if(!S.settings.specialMigratedV9 && Array.isArray(S.specials) && S.specials.length){
+    S.specials.forEach(sp=>S.items.push({id:uid('i'),type:'special',workspace:'work',title:sp.title||'امر ویژه',desc:sp.desc||'',date:isoFromJ(sp.due||sp.start||'')||'',time:'',priority:sp.priority||'normal',status:sp.status||'active',archived:false,projectId:'',stageId:'',people:(sp.people||[]).filter(p=>p.personId).map(p=>({personId:p.personId,role:p.role||p.task||''})),organIds:[],checklist:[],result:'',reason:'',nextAction:'',resultDate:'',reminder:'',attachments:[],createdAt:now(),updatedAt:now()}));
+    S.settings.specialMigratedV9=true;
+  }
+  return S;
+}
+migrate=function(raw){return v9Ensure(raw)};
+let __v9s=v9Ensure(state()); save(__v9s);
+
+typeLabel=function(t){return state().settings.topics.find(x=>x.id===t)?.name||t};
+relationLabel=function(r){return{superior:'مافوق',peer:'همکار',subordinate:'زیرمجموعه',other:'سایر'}[r]||'سایر'};
+function topicDef(id){return state().settings.topics.find(x=>x.id===id)||{id,name:typeLabel(id),color:'#607d8b'}}
+function statusDef9(id){return state().settings.statuses.find(x=>x.id===id)||{id,name:statusLabel(id),color:'#607d8b'}}
+function personDef9(id){return state().people.find(x=>x.id===id)||{name:'',color:'#607d8b'}}
+function itemInWorkspace(x){return v9Workspace==='all'||(x.workspace||'work')===v9Workspace}
+
+// brand and workspace selector
+const wsButtons=[...document.querySelectorAll('#workspaceSwitch [data-ws]')];
+function setWorkspace(ws){v9Workspace=ws;localStorage.setItem(V9_WS_KEY,ws);wsButtons.forEach(b=>b.classList.toggle('active',b.dataset.ws===ws));applyWorkspaceUI();renderAll()}
+wsButtons.forEach(b=>b.onclick=()=>setWorkspace(b.dataset.ws));
+function applyWorkspaceUI(){
+  document.body.classList.toggle('personal-mode',v9Workspace==='personal');
+  const projectNav=document.querySelector('.nav [data-view="projectView"]'); if(projectNav)projectNav.classList.toggle('ws-hidden',v9Workspace==='personal');
+  document.querySelector('[data-project-new]')?.classList.toggle('ws-hidden',v9Workspace==='personal');
+  document.querySelectorAll('.filter-tile').forEach((el,i)=>el.classList.toggle('ws-hidden',v9Workspace==='personal'&&[2,4,5].includes(i)));
+  const menu=document.getElementById('addMenu'); if(menu){menu.querySelectorAll('[data-new]').forEach(b=>{const ok=v9Workspace!=='personal'||['task','event','follow','note'].includes(b.dataset.new);b.classList.toggle('ws-hidden',!ok)})}
+}
+wsButtons.forEach(b=>b.classList.toggle('active',b.dataset.ws===v9Workspace)); applyWorkspaceUI();
+
+// compact/full view toggle
+const head=document.querySelector('.dashboard-list-head'); if(head&&!document.getElementById('cardModeBtn')){const btn=document.createElement('button');btn.id='cardModeBtn';btn.className='view-mode-toggle';head.appendChild(btn)}
+function syncCardModeBtn(){const b=document.getElementById('cardModeBtn');if(b)b.textContent=v9CardMode==='compact'?'نمایش فشرده':'نمایش کامل'}
+syncCardModeBtn();document.getElementById('cardModeBtn').onclick=()=>{v9CardMode=v9CardMode==='compact'?'full':'compact';localStorage.setItem(V9_VIEW_KEY,v9CardMode);syncCardModeBtn();renderDashboard()};
+
+// turn six filter tiles into multi-select buttons
+const filterMap={fType:'type',fPriority:'priority',fProject:'project',fStatus:'status',fPerson:'person',fOrgan:'organ'};
+Object.entries(filterMap).forEach(([id,key])=>{const sel=document.getElementById(id);if(!sel)return;sel.multiple=true;const btn=document.createElement('button');btn.type='button';btn.className='multi-filter-btn';btn.dataset.filter=key;btn.textContent='همه';sel.after(btn);btn.onclick=()=>openMultiFilter(key)});
+function filterOptions(key){const S=state();if(key==='type')return S.settings.topics.filter(x=>x.active!==false).map(x=>({id:x.id,name:x.name,color:x.color}));if(key==='priority')return S.settings.priorities.filter(x=>x.active!==false).map(x=>({id:x.id,name:x.name,color:x.color}));if(key==='project')return S.projects.map(x=>({id:x.id,name:x.name,color:'#607d8b'}));if(key==='status')return S.settings.statuses.filter(x=>x.active!==false).map(x=>({id:x.id,name:x.name,color:x.color}));if(key==='person')return S.people.filter(x=>x.active!==false).map(x=>({id:x.id,name:x.name,color:x.color}));return S.organs.filter(x=>x.active!==false).map(x=>({id:x.id,name:x.name,color:'#607d8b'}))}
+function openMultiFilter(key){v9FilterEditing=key;const titles={type:'موضوعات',priority:'اهمیت',project:'پروژه',status:'وضعیت',person:'افراد',organ:'ارکان و نهادها'};multiFilterTitle.textContent=titles[key];multiFilterOptions.innerHTML=filterOptions(key).map(o=>`<label class="multi-filter-option"><input type="checkbox" value="${esc(o.id)}" ${v9Filters[key].includes(o.id)?'checked':''}><span class="swatch" style="background:${esc(o.color||'#607d8b')}"></span><span>${esc(o.name)}</span></label>`).join('')||'<div class="empty">موردی نیست.</div>';multiFilterModal.classList.add('show')}
+function syncFilterButtons(){document.querySelectorAll('.multi-filter-btn').forEach(b=>{const a=v9Filters[b.dataset.filter]||[];b.textContent=a.length?`${fa(a.length)} انتخاب`:'همه';b.classList.toggle('has',a.length>0)})}
+multiFilterApply.onclick=()=>{v9Filters[v9FilterEditing]=[...multiFilterOptions.querySelectorAll('input:checked')].map(x=>x.value);multiFilterModal.classList.remove('show');syncFilterButtons();renderDashboard()};
+multiFilterClear.onclick=()=>{v9Filters[v9FilterEditing]=[];multiFilterModal.classList.remove('show');syncFilterButtons();renderDashboard()};
+clearDashboardFilters.onclick=()=>{Object.keys(v9Filters).forEach(k=>v9Filters[k]=[]);dashSearch.value='';syncFilterButtons();renderDashboard()};syncFilterButtons();
+
+// dynamic topic menu
+function rebuildAddMenu(){const S=state(),pm=document.querySelector('[data-project-new]');addMenu.querySelectorAll('[data-new]').forEach(x=>x.remove());S.settings.topics.filter(x=>x.active!==false).forEach(t=>{const b=document.createElement('button');b.dataset.new=t.id;b.textContent=t.name;b.onclick=()=>{addMenu.classList.remove('show');openActivity(t.id)};addMenu.insertBefore(b,pm)});applyWorkspaceUI()}
+rebuildAddMenu();
+
+const v9OldConfigure=configureActivityType;
+configureActivityType=function(t){v9OldConfigure(t);activityForm.classList.toggle('personal-simple',v9Workspace==='personal');activityFormTitle.textContent='ثبت '+typeLabel(t);typeHelp.textContent=(def[t]|| (t==='special'?'ویژه: موضوع برجسته‌ای که می‌خواهید جدا از فعالیت‌های عادی دیده شود.':''));if(t==='special')document.querySelectorAll('.date-wrap,.time-wrap,.priority-wrap,.status-wrap').forEach(e=>e.style.display='block')};
+
+// reliable activity save with workspace
+activityForm.onsubmit=async e=>{e.preventDefault();const S=state(),id=activityId.value,t=activityType.value;let date=t==='note'?'':isoFromJ(aDate.value);if(t!=='note'&&!date){alert('تاریخ را انتخاب کنید.');return}for(const f of [...aFiles.files])attachmentIds.push(await saveFile(f));const personal=(id?(S.items.find(x=>x.id===id)?.workspace||v9Workspace):v9Workspace)==='personal';const people=personal?[]:[...activityPeople.children].map(r=>({personId:r.querySelector('.ap-person').value,role:r.querySelector('.ap-role').value})).filter(x=>x.personId);const checklist=[...checkRows.children].map(r=>({id:r.dataset.id,text:r.querySelector('.cl-text').value.trim(),done:r.querySelector('.cl-done').checked})).filter(x=>x.text);const organIds=personal?[]:[...activityOrgans.querySelectorAll('input:checked')].map(x=>x.value);const existing=id?S.items.find(x=>x.id===id):null;const obj={id:id||uid('i'),workspace:existing?.workspace||(v9Workspace==='all'?'work':v9Workspace),type:t,title:aTitle.value.trim(),desc:aDesc.value.trim(),date,time:t==='note'?'':aTime.value,priority:t==='note'?'normal':aPriority.value,status:t==='note'?'active':aStatus.value,archived:false,projectId:personal||t==='note'?'':aProject.value,stageId:personal||t==='note'?'':aStage.value,people,organIds,checklist,meetingKind:t==='event'?meetingKind.value:'',agenda:t==='event'?meetingAgenda.value.trim():'',resolutionSource:t==='resolution'?resolutionSource.value:'',resolutionNo:t==='resolution'?resolutionNo.value.trim():'',minutesRef:t==='resolution'?minutesRef.value.trim():'',resolutionText:t==='resolution'?resolutionText.value.trim():'',result:aResult.value.trim(),reason:aReason.value.trim(),nextAction:aNext.value.trim(),resultDate:aResultDate.value.trim(),reminder:aReminder.value,attachments:attachmentIds,createdAt:existing?.createdAt||now(),updatedAt:now()};if(!obj.title){alert('عنوان را وارد کنید.');return}if(id)Object.assign(existing,obj);else S.items.push(obj);save(S);dirty=false;activityModal.classList.remove('show');renderAll()};
+
+// person color and full editing
+const v9OpenPerson=openPerson;openPerson=function(id=''){v9OpenPerson(id);const p=state().people.find(x=>x.id===id);personColor.value=p?.color||'#546e7a'};
+personForm.onsubmit=e=>{e.preventDefault();const S=state(),id=personId.value,name=document.getElementById('personName').value.trim();if(!name)return;const obj={id:id||uid('p'),name,role:personRole.value.trim(),relation:personRelation.value,unit:personUnit.value.trim(),mobile:personMobile.value.trim(),note:personNote.value.trim(),color:personColor.value||'#546e7a',active:id?(S.people.find(x=>x.id===id)?.active!==false):true};if(id){const t=S.people.find(x=>x.id===id);if(t)Object.assign(t,obj)}else S.people.push(obj);save(S);dirty=false;personModal.classList.remove('show');renderAll();if(baseDataModal.classList.contains('show'))renderBaseData9()};
+
+// colored compact/full cards
+card=function(x){const pd=v7PriorityDef(x.priority)||{name:priorityLabel(x.priority),color:'#607d8b'},sd=statusDef9(x.archived?'archived':x.status),td=topicDef(x.type),p=(x.people||[])[0]?personDef9(x.people[0].personId):null;const date=x.date?jFromISO(x.date):'';const extra=[date,x.time||'',x.projectId?'◫ '+lookupProjectName(x.projectId):'',x.stageId?'مرحله: '+stageName(x.projectId,x.stageId):''].filter(Boolean).join(' • ');return `<div class="card v9-card ${v9CardMode==='compact'?'compact-card':'full-card'} clickable" style="--item-color:${esc(pd.color||'#607d8b')}" data-item="${x.id}"><div class="topline"><div class="title">${esc(x.title)}</div>${x.workspace==='personal'?'<span class="v9-badge" style="background:#eef6ff;color:#2f6fab">شخصی</span>':''}</div><div class="v9-badges"><span class="v9-badge" style="background:${esc(td.color||'#607d8b')}18;color:${esc(td.color||'#607d8b')}">${esc(td.name)}</span><span class="v9-badge" style="background:${esc(sd.color||'#607d8b')}18;color:${esc(sd.color||'#607d8b')}"><span class="status-color" style="background:${esc(sd.color||'#607d8b')}"></span>${esc(sd.name||'')}</span>${p&&p.name?`<span class="v9-badge"><span class="person-dot" style="background:${esc(p.color||'#607d8b')}"></span>${esc(p.name)}</span>`:''}</div><div class="meta v9-extra">${esc(extra)}</div></div>`};
+
+// dashboard uses multi filters + workspace
+renderDashboard=function(){fillCoreSelects();const S=state(),q=dashSearch.value.trim().toLowerCase();let arr=S.items.filter(x=>itemInWorkspace(x));if(v9Filters.type.length)arr=arr.filter(x=>v9Filters.type.includes(x.type));if(v9Filters.priority.length)arr=arr.filter(x=>v9Filters.priority.includes(x.priority));if(v9Filters.project.length)arr=arr.filter(x=>v9Filters.project.includes(x.projectId));if(v9Filters.status.length)arr=arr.filter(x=>v9Filters.status.includes(x.archived?'archived':x.status));else arr=arr.filter(x=>!x.archived&&!['done','cancelled'].includes(x.status));if(v9Filters.person.length)arr=arr.filter(x=>(x.people||[]).some(p=>v9Filters.person.includes(p.personId)));if(v9Filters.organ.length)arr=arr.filter(x=>(x.organIds||[]).some(id=>v9Filters.organ.includes(id)));if(q)arr=arr.filter(x=>`${x.title} ${x.desc||''} ${x.result||''} ${peopleText(x)} ${lookupProjectName(x.projectId)}`.toLowerCase().includes(q));arr.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));dashTitle.textContent=v9Workspace==='personal'?'کارهای شخصی':v9Workspace==='all'?'همه فعالیت‌ها':'فعالیت‌های کاری';dashCount.textContent=`${fa(arr.length)} مورد`;dashboardList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">موردی با این فیلترها پیدا نشد.</div>';bindCards()};
+
+// shared calendar but respect selected workspace
+const v9OldCalendar=renderCalendar;renderCalendar=function(){v9OldCalendar();document.querySelectorAll('[data-day]').forEach(e=>{const old=e.onclick;e.onclick=()=>{old?.();setTimeout(()=>{const S=state(),arr=S.items.filter(x=>x.date===e.dataset.day&&itemInWorkspace(x)&&!x.archived);dayList.innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">برای این روز موردی نیست.</div>';bindCards()},0)}})};
+
+// Project: activities can be unassigned to stages; any topic can be added inside stage
+function projectTopicButtons(pid,sid=''){return state().settings.topics.filter(t=>t.active!==false).map(t=>`<button class="secondary" data-padd-type="${esc(t.id)}" data-pid="${pid}" data-sid="${sid}">+ ${esc(t.name)}</button>`).join('')}
+openProjectDetail=function(id){const S=state(),p=S.projects.find(x=>x.id===id);if(!p)return;const rel=S.items.filter(x=>x.projectId===id),loose=rel.filter(x=>!x.stageId);detailTitle.textContent=p.name;detailBody.innerHTML=`<div class="card"><div class="meta">${esc(p.desc||'')}</div><div class="meta">${esc(statusLabel(p.status))}${p.start?' • شروع '+esc(p.start):''}${p.due?' • موعد '+esc(p.due):''}</div></div><div class="actions"><button id="editProject">ویرایش</button><button class="danger" id="deleteProject">حذف</button></div><div class="project-section-title"><b>فعالیت‌های بدون مرحله</b></div><div class="stage-add-types">${projectTopicButtons(id,'')}</div>${loose.length?loose.map(card).join(''):'<div class="empty">فعلاً موردی نیست.</div>'}<div class="project-section-title"><b>مراحل پروژه</b></div>${(p.stages||[]).map(s=>`<div class="card stage-card ${s.done?'done':''}"><div class="row"><div class="grow"><b>${s.done?'✓ ':''}${esc(s.name)}</b><div class="meta">${fa(rel.filter(x=>x.stageId===s.id).length)} فعالیت</div></div><button class="secondary" data-stage-toggle="${s.id}">${s.done?'بازگشایی':'تکمیل'}</button></div><div class="stage-add-types">${projectTopicButtons(id,s.id)}</div><div class="stage-items">${rel.filter(x=>x.stageId===s.id).map(card).join('')}</div></div>`).join('')||'<div class="empty">مرحله‌ای تعریف نشده است.</div>'}`;detailModal.classList.add('show');bindCards();editProject.onclick=()=>{detailModal.classList.remove('show');openProject(id)};document.querySelectorAll('[data-stage-toggle]').forEach(b=>b.onclick=()=>{const X=state(),pp=X.projects.find(x=>x.id===id),st=pp.stages.find(z=>z.id===b.dataset.stageToggle);st.done=!st.done;save(X);openProjectDetail(id);renderAll()});document.querySelectorAll('[data-padd-type]').forEach(b=>b.onclick=()=>{detailModal.classList.remove('show');openActivity(b.dataset.paddType);setTimeout(()=>{aProject.value=b.dataset.pid;updateStages(b.dataset.sid||'')},0)});deleteProject.onclick=()=>{const X=state(),r=X.items.filter(x=>x.projectId===id);if(!confirm(r.length?`این پروژه ${r.length} فعالیت مرتبط دارد. فعالیت‌ها حذف نمی‌شوند و فقط ارتباطشان با پروژه برداشته می‌شود. ادامه می‌دهید؟`:'پروژه حذف شود؟'))return;r.forEach(x=>{x.projectId='';x.stageId=''});X.projects=X.projects.filter(x=>x.id!==id);save(X);detailModal.classList.remove('show');renderAll()}};
+
+// Base data: six dashboard models, colors, explicit edit
+function renderBaseData9(){const S=state();baseTopicList.innerHTML=S.settings.topics.map(o=>`<div class="base-row v9-topic"><input value="${esc(o.name)}" data-v9t-name="${o.id}"><input type="color" value="${esc(o.color||'#607d8b')}" data-v9t-color="${o.id}"><button class="secondary" data-v9t-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-v9t-del="${o.id}">×</button></div>`).join('');baseProjectList.innerHTML=S.projects.map(p=>`<div class="base-row v9-project"><span>${esc(p.name)}</span><button class="secondary" data-v9p-edit="${p.id}">ویرایش</button><button class="remove" data-v9p-del="${p.id}">×</button></div>`).join('')||'<div class="empty">پروژه‌ای نیست.</div>';basePeopleList.innerHTML=S.people.map(p=>`<div class="base-row v9"><input value="${esc(p.name)}" readonly><input type="color" value="${esc(p.color||'#546e7a')}" data-v9person-color="${p.id}"><button class="secondary" data-v9person-edit="${p.id}">✎</button><button class="secondary" data-bp-toggle="${p.id}">${p.active===false?'○':'✓'}</button><button class="remove" data-bp-del="${p.id}">×</button></div>`).join('')||'<div class="empty">فردی تعریف نشده است.</div>';baseOrganList.innerHTML=S.organs.map(o=>`<div class="base-row"><input value="${esc(o.name)}" data-bo-name="${o.id}"><button class="secondary" data-bo-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-bo-del="${o.id}">×</button></div>`).join('');baseStatusList.innerHTML=S.settings.statuses.map(o=>`<div class="base-row v9-topic"><input value="${esc(o.name)}" data-bs-name="${o.id}"><input type="color" value="${esc(o.color||'#607d8b')}" data-v9s-color="${o.id}"><button class="secondary" data-bs-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-bs-del="${o.id}">×</button></div>`).join('');basePriorityList.innerHTML=S.settings.priorities.map(o=>`<div class="base-row priority"><input value="${esc(o.name)}" data-br-name="${o.id}"><input type="color" value="${esc(o.color||'#607d8b')}" data-br-color="${o.id}"><button class="secondary" data-br-toggle="${o.id}">${o.active===false?'○':'✓'}</button><button class="remove" data-br-del="${o.id}">×</button></div>`).join('');
+  document.querySelectorAll('[data-v9t-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.settings.topics.find(x=>x.id===i.dataset.v9tName);o.name=i.value.trim();save(X);rebuildAddMenu();renderAll()});document.querySelectorAll('[data-v9t-color]').forEach(i=>i.oninput=()=>{const X=state(),o=X.settings.topics.find(x=>x.id===i.dataset.v9tColor);o.color=i.value;save(X);renderAll()});document.querySelectorAll('[data-v9t-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.settings.topics.find(x=>x.id===b.dataset.v9tToggle);o.active=o.active===false;save(X);renderBaseData9();rebuildAddMenu();renderAll()});document.querySelectorAll('[data-v9t-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.v9tDel;if(X.items.some(x=>x.type===id)){alert('این موضوع در سوابق استفاده شده است؛ آن را غیرفعال کنید.');return}if(confirm('موضوع حذف شود؟')){X.settings.topics=X.settings.topics.filter(x=>x.id!==id);save(X);renderBaseData9();rebuildAddMenu();renderAll()}});
+  document.querySelectorAll('[data-v9person-edit]').forEach(b=>b.onclick=()=>{baseDataModal.classList.remove('show');openPerson(b.dataset.v9personEdit)});document.querySelectorAll('[data-v9person-color]').forEach(i=>i.oninput=()=>{const X=state(),p=X.people.find(x=>x.id===i.dataset.v9personColor);p.color=i.value;save(X);renderAll()});
+  document.querySelectorAll('[data-v9p-edit]').forEach(b=>b.onclick=()=>{baseDataModal.classList.remove('show');openProject(b.dataset.v9pEdit)});document.querySelectorAll('[data-v9p-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.v9pDel,rel=X.items.filter(x=>x.projectId===id);if(!confirm(rel.length?`پروژه ${rel.length} فعالیت مرتبط دارد. فقط ارتباط فعالیت‌ها با پروژه حذف شود؟`:'پروژه حذف شود؟'))return;rel.forEach(x=>{x.projectId='';x.stageId=''});X.projects=X.projects.filter(x=>x.id!==id);save(X);renderBaseData9();renderAll()});
+  document.querySelectorAll('[data-v9s-color]').forEach(i=>i.oninput=()=>{const X=state(),o=X.settings.statuses.find(x=>x.id===i.dataset.v9sColor);o.color=i.value;save(X);renderAll()});
+  document.querySelectorAll('[data-bo-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.organs.find(x=>x.id===i.dataset.boName);o.name=i.value.trim();save(X);renderAll()});document.querySelectorAll('[data-bo-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.organs.find(x=>x.id===b.dataset.boToggle);o.active=o.active===false;save(X);renderBaseData9();renderAll()});document.querySelectorAll('[data-bo-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.boDel;if(X.items.some(x=>(x.organIds||[]).includes(id))){alert('این رکن/نهاد سابقه دارد؛ آن را غیرفعال کنید.');return}if(confirm('حذف شود؟')){X.organs=X.organs.filter(x=>x.id!==id);save(X);renderBaseData9();renderAll()}});
+  document.querySelectorAll('[data-bs-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.settings.statuses.find(x=>x.id===i.dataset.bsName);o.name=i.value.trim();save(X);renderAll()});document.querySelectorAll('[data-bs-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.settings.statuses.find(x=>x.id===b.dataset.bsToggle);o.active=o.active===false;save(X);renderBaseData9();renderAll()});document.querySelectorAll('[data-bs-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.bsDel;if(X.items.some(x=>x.status===id)){alert('این وضعیت در سوابق استفاده شده است؛ آن را غیرفعال کنید.');return}if(confirm('وضعیت حذف شود؟')){X.settings.statuses=X.settings.statuses.filter(x=>x.id!==id);save(X);renderBaseData9();renderAll()}});
+  document.querySelectorAll('[data-br-name]').forEach(i=>i.onchange=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===i.dataset.brName);o.name=i.value.trim();save(X);renderAll()});document.querySelectorAll('[data-br-color]').forEach(i=>i.oninput=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===i.dataset.brColor);o.color=i.value;save(X);renderAll()});document.querySelectorAll('[data-br-toggle]').forEach(b=>b.onclick=()=>{const X=state(),o=X.settings.priorities.find(x=>x.id===b.dataset.brToggle);o.active=o.active===false;save(X);renderBaseData9();renderAll()});document.querySelectorAll('[data-br-del]').forEach(b=>b.onclick=()=>{const X=state(),id=b.dataset.brDel;if(X.items.some(x=>x.priority===id)){alert('این سطح اهمیت در سوابق استفاده شده است؛ آن را غیرفعال کنید.');return}if(confirm('سطح اهمیت حذف شود؟')){X.settings.priorities=X.settings.priorities.filter(x=>x.id!==id);save(X);renderBaseData9();renderAll()}});
+}
+renderBaseData=renderBaseData9;baseDataBtn.onclick=()=>{renderBaseData9();showBasePane('topics');baseDataModal.classList.add('show')};baseAddPerson.onclick=()=>{baseDataModal.classList.remove('show');openPerson()};baseAddProject.onclick=()=>{baseDataModal.classList.remove('show');openProject()};baseAddTopic.onclick=()=>{const n=baseNewTopic.value.trim();if(!n)return;const X=state();let id='topic_'+Date.now().toString(36);X.settings.topics.push({id,name:n,color:'#607d8b',active:true});save(X);baseNewTopic.value='';renderBaseData9();rebuildAddMenu();renderAll()};
+// rebind base additions to v9 renderer
+baseAddOrgan.onclick=()=>{const n=baseNewOrgan.value.trim();if(!n)return;const X=state();X.organs.push({id:uid('o'),name:n,active:true});save(X);baseNewOrgan.value='';renderBaseData9();renderAll()};baseAddStatus.onclick=()=>{const n=baseNewStatus.value.trim();if(!n)return;const X=state();X.settings.statuses.push({id:uid('st'),name:n,color:'#607d8b',active:true});save(X);baseNewStatus.value='';renderBaseData9();renderAll()};baseAddPriority.onclick=()=>{const n=baseNewPriority.value.trim();if(!n)return;const X=state();X.settings.priorities.push({id:uid('pry'),name:n,color:'#607d8b',active:true});save(X);baseNewPriority.value='';renderBaseData9();renderAll()};
+
+// hide legacy special page and make old special button harmless
+specialView.style.display='none';
+// update backup naming/schema
+backupBtn.onclick=()=>{const payload={schemaVersion:9,exportedAt:now(),app:'دفتر من',data:state()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daftar-man-backup-v9-${isoToday()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+// final render / bindings
+showBasePane('topics');rebuildAddMenu();applyWorkspaceUI();syncFilterButtons();renderAll();
+</script>
+
+
+<script>
+/* ===== VERSION 10 OVERRIDES ===== */
+const V10_VERSION=10;
+let v10ReturnBase='';
+let v10FilterTemp=[];
+
+function v10Uses(kind,id,S=state()){
+ if(kind==='people')return S.items.some(x=>(x.people||[]).some(p=>p.personId===id))||S.specials?.some(x=>(x.people||[]).some(p=>p.personId===id));
+ if(kind==='organs')return S.items.some(x=>(x.organIds||[]).includes(id))||S.projects.some(x=>(x.organIds||[]).includes(id));
+ if(kind==='topics')return S.items.some(x=>x.type===id);
+ if(kind==='statuses')return S.items.some(x=>x.status===id);
+ if(kind==='priorities')return S.items.some(x=>x.priority===id);
+ return false;
+}
+function v10DeleteMaster(kind,id){
+ const S=state();let arr=null,label='مورد';
+ if(kind==='people'){arr=S.people;label='فرد'}
+ if(kind==='organs'){arr=S.organs;label='رکن / نهاد'}
+ if(kind==='topics'){arr=S.settings.topics;label='موضوع'}
+ if(kind==='statuses'){arr=S.settings.statuses;label='وضعیت'}
+ if(kind==='priorities'){arr=S.settings.priorities;label='سطح اهمیت'}
+ if(!arr)return;
+ const obj=arr.find(x=>x.id===id);if(!obj)return;
+ const used=v10Uses(kind,id,S);
+ const msg=used?`${label} در سوابق استفاده شده است. از فهرست‌های جاری حذف شود و سابقه آن حفظ شود؟`:`${label} حذف شود؟`;
+ if(!confirm(msg))return;
+ if(used){obj.active=false;obj.deleted=true}else arr.splice(arr.indexOf(obj),1);
+ save(S);renderBaseData10();rebuildAddMenu();renderAll();
+}
+function v10DeleteProject(id,stayBase=false){
+ const S=state(),p=S.projects.find(x=>x.id===id);if(!p)return;const rel=S.items.filter(x=>x.projectId===id);
+ if(!confirm(rel.length?`این پروژه ${rel.length} فعالیت مرتبط دارد. فعالیت‌ها حذف نمی‌شوند و فقط ارتباطشان با پروژه برداشته می‌شود. پروژه حذف شود؟`:'پروژه حذف شود؟'))return;
+ rel.forEach(x=>{x.projectId='';x.stageId=''});S.projects=S.projects.filter(x=>x.id!==id);save(S);renderAll();if(stayBase)renderBaseData10();
+}
+function v10OpenMaster(kind,id){
+ const S=state();let obj,title,colorable=false;
+ if(kind==='topics'){obj=S.settings.topics.find(x=>x.id===id);title='ویرایش موضوع';colorable=true}
+ if(kind==='statuses'){obj=S.settings.statuses.find(x=>x.id===id);title='ویرایش وضعیت';colorable=true}
+ if(kind==='priorities'){obj=S.settings.priorities.find(x=>x.id===id);title='ویرایش اهمیت';colorable=true}
+ if(kind==='organs'){obj=S.organs.find(x=>x.id===id);title='ویرایش رکن / نهاد'}
+ if(!obj)return;masterEditKind.value=kind;masterEditId.value=id;masterEditTitle.textContent=title;masterEditName.value=obj.name||'';masterEditColorWrap.style.display=colorable?'block':'none';masterEditColor.value=obj.color||'#607d8b';masterEditModal.classList.add('show')
+}
+masterEditSave.onclick=()=>{
+ const S=state(),kind=masterEditKind.value,id=masterEditId.value,name=masterEditName.value.trim();if(!name){alert('عنوان را وارد کنید.');return}
+ let obj;if(kind==='topics')obj=S.settings.topics.find(x=>x.id===id);if(kind==='statuses')obj=S.settings.statuses.find(x=>x.id===id);if(kind==='priorities')obj=S.settings.priorities.find(x=>x.id===id);if(kind==='organs')obj=S.organs.find(x=>x.id===id);if(!obj)return;
+ obj.name=name;if(['topics','statuses','priorities'].includes(kind))obj.color=masterEditColor.value;save(S);masterEditModal.classList.remove('show');renderBaseData10();rebuildAddMenu();renderAll()
+};
+
+function v10MasterRow(name,color,editAttr,editId,deleteKind,deleteId){return `<div class="v10-master-row"><div class="v10-master-name">${color?`<span class="v10-color" style="background:${esc(color)}"></span>`:''}<span>${esc(name)}</span></div><button class="v10-edit" ${editAttr}="${editId}">ویرایش</button><button class="v10-delete" data-v10-del-kind="${deleteKind}" data-v10-del-id="${deleteId}">حذف</button></div>`}
+function renderBaseData10(){
+ const S=state();
+ baseTopicList.innerHTML=S.settings.topics.filter(x=>!x.deleted).map(o=>v10MasterRow(o.name,o.color,'data-v10-edit-topic',o.id,'topics',o.id)).join('')||'<div class="v10-empty">موضوعی نیست.</div>';
+ basePriorityList.innerHTML=S.settings.priorities.filter(x=>!x.deleted).map(o=>v10MasterRow(o.name,o.color,'data-v10-edit-priority',o.id,'priorities',o.id)).join('')||'<div class="v10-empty">سطح اهمیتی نیست.</div>';
+ baseStatusList.innerHTML=S.settings.statuses.filter(x=>!x.deleted).map(o=>v10MasterRow(o.name,o.color,'data-v10-edit-status',o.id,'statuses',o.id)).join('')||'<div class="v10-empty">وضعیتی نیست.</div>';
+ basePeopleList.innerHTML=S.people.filter(x=>!x.deleted).map(o=>v10MasterRow(o.name,o.color||'#546e7a','data-v10-edit-person',o.id,'people',o.id)).join('')||'<div class="v10-empty">فردی تعریف نشده است.</div>';
+ baseOrganList.innerHTML=S.organs.filter(x=>!x.deleted).map(o=>v10MasterRow(o.name,'','data-v10-edit-organ',o.id,'organs',o.id)).join('')||'<div class="v10-empty">رکن یا نهادی نیست.</div>';
+ baseProjectList.innerHTML=S.projects.map(o=>v10MasterRow(o.name,'','data-v10-edit-project',o.id,'projects',o.id)).join('')||'<div class="v10-empty">پروژه‌ای نیست.</div>';
+ document.querySelectorAll('[data-v10-edit-topic]').forEach(b=>b.onclick=()=>v10OpenMaster('topics',b.dataset.v10EditTopic));
+ document.querySelectorAll('[data-v10-edit-priority]').forEach(b=>b.onclick=()=>v10OpenMaster('priorities',b.dataset.v10EditPriority));
+ document.querySelectorAll('[data-v10-edit-status]').forEach(b=>b.onclick=()=>v10OpenMaster('statuses',b.dataset.v10EditStatus));
+ document.querySelectorAll('[data-v10-edit-organ]').forEach(b=>b.onclick=()=>v10OpenMaster('organs',b.dataset.v10EditOrgan));
+ document.querySelectorAll('[data-v10-edit-person]').forEach(b=>b.onclick=()=>{v10ReturnBase='people';baseDataModal.classList.remove('show');openPerson(b.dataset.v10EditPerson)});
+ document.querySelectorAll('[data-v10-edit-project]').forEach(b=>b.onclick=()=>{v10ReturnBase='projects';baseDataModal.classList.remove('show');openProject(b.dataset.v10EditProject)});
+ document.querySelectorAll('[data-v10-del-kind]').forEach(b=>b.onclick=()=>{if(b.dataset.v10DelKind==='projects')v10DeleteProject(b.dataset.v10DelId,true);else v10DeleteMaster(b.dataset.v10DelKind,b.dataset.v10DelId)});
+}
+renderBaseData=renderBaseData10;
+baseDataBtn.onclick=()=>{renderBaseData10();showBasePane('topics');baseDataModal.classList.add('show')};
+baseAddPerson.onclick=()=>{v10ReturnBase='people';baseDataModal.classList.remove('show');openPerson()};
+baseAddProject.onclick=()=>{v10ReturnBase='projects';baseDataModal.classList.remove('show');openProject()};
+
+// person modal: explicit deletion + return to People master after save
+if(!document.getElementById('personDeleteBtn')){const b=document.createElement('button');b.type='button';b.id='personDeleteBtn';b.className='v10-person-delete';b.textContent='حذف فرد';personForm.appendChild(b)}
+const v10OpenPersonBase=openPerson;openPerson=function(id=''){v10OpenPersonBase(id);personDeleteBtn.style.display=id?'block':'none';personDeleteBtn.onclick=()=>{if(!id)return;const S=state(),used=v10Uses('people',id,S);if(!confirm(used?'این فرد در سوابق استفاده شده است. از فهرست جاری حذف شود و سابقه حفظ شود؟':'این فرد حذف شود؟'))return;const p=S.people.find(x=>x.id===id);if(used){p.active=false;p.deleted=true}else S.people=S.people.filter(x=>x.id!==id);save(S);dirty=false;personModal.classList.remove('show');renderAll();if(v10ReturnBase==='people'){renderBaseData10();showBasePane('people');baseDataModal.classList.add('show');v10ReturnBase=''}}};
+personForm.onsubmit=e=>{e.preventDefault();const S=state(),id=personId.value,name=document.getElementById('personName').value.trim();if(!name){alert('نام را وارد کنید.');return}const obj={id:id||uid('p'),name,role:personRole.value.trim(),relation:personRelation.value,unit:personUnit.value.trim(),mobile:personMobile.value.trim(),note:personNote.value.trim(),color:personColor.value||'#546e7a',active:true,deleted:false};if(id){const t=S.people.find(x=>x.id===id);if(t)Object.assign(t,obj)}else S.people.push(obj);save(S);dirty=false;personModal.classList.remove('show');renderAll();if(v10ReturnBase==='people'){renderBaseData10();showBasePane('people');baseDataModal.classList.add('show');v10ReturnBase=''}};
+
+// project form return path + explicit delete inside edit form
+if(!document.getElementById('projectDeleteBtn')){const b=document.createElement('button');b.type='button';b.id='projectDeleteBtn';b.className='v10-person-delete';b.textContent='حذف پروژه';projectForm.appendChild(b)}
+const v10OpenProjectBase=openProject;openProject=function(id=''){v10OpenProjectBase(id);projectDeleteBtn.style.display=id?'block':'none';projectDeleteBtn.onclick=()=>{if(!id)return;v10DeleteProject(id,false);dirty=false;projectModal.classList.remove('show');if(v10ReturnBase==='projects'){renderBaseData10();showBasePane('projects');baseDataModal.classList.add('show');v10ReturnBase=''}else switchView('projectView')}};
+projectForm.onsubmit=e=>{e.preventDefault();try{const S=state(),id=projectId.value,name=document.getElementById('projectName').value.trim();if(!name){alert('عنوان پروژه را وارد کنید.');return}const stages=[...projectStages.children].map(r=>({id:r.dataset.id,name:r.querySelector('.stage-name').value.trim(),done:r.dataset.done==='1'})).filter(x=>x.name);const organIds=[...projectOrgans.querySelectorAll('input:checked')].map(x=>x.value);const obj={id:id||uid('pr'),name,start:projectStart.value,due:projectDue.value,status:projectStatus.value,desc:projectDesc.value.trim(),stages,organIds};if(id){const target=S.projects.find(x=>x.id===id);if(target)Object.assign(target,obj);else S.projects.push(obj)}else S.projects.push(obj);save(S);dirty=false;projectModal.classList.remove('show');renderAll();if(v10ReturnBase==='projects'){renderBaseData10();showBasePane('projects');baseDataModal.classList.add('show');v10ReturnBase=''}else switchView('projectView')}catch(err){console.error(err);alert('ذخیره پروژه انجام نشد.')}};
+
+// robust multi-selection: whole row is tappable; no checkbox hit-area problems
+openMultiFilter=function(key){v9FilterEditing=key;v10FilterTemp=[...(v9Filters[key]||[])];const titles={type:'موضوعات',priority:'اهمیت',project:'پروژه',status:'وضعیت',person:'افراد',organ:'ارکان و نهادها'};multiFilterTitle.textContent=titles[key];const opts=filterOptions(key);multiFilterOptions.innerHTML=opts.map(o=>`<button type="button" class="v10-filter-option ${v10FilterTemp.includes(o.id)?'selected':''}" data-v10-filter-id="${esc(o.id)}"><span class="swatch" style="background:${esc(o.color||'#607d8b')}"></span><span>${esc(o.name)}</span><span class="checkmark">✓</span></button>`).join('')||'<div class="empty">موردی نیست.</div>';multiFilterOptions.querySelectorAll('[data-v10-filter-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.v10FilterId,i=v10FilterTemp.indexOf(id);if(i>=0)v10FilterTemp.splice(i,1);else v10FilterTemp.push(id);b.classList.toggle('selected',v10FilterTemp.includes(id))});multiFilterModal.classList.add('show')};
+multiFilterApply.onclick=()=>{v9Filters[v9FilterEditing]=[...v10FilterTemp];multiFilterModal.classList.remove('show');syncFilterButtons();renderDashboard()};multiFilterClear.onclick=()=>{v10FilterTemp=[];v9Filters[v9FilterEditing]=[];multiFilterModal.classList.remove('show');syncFilterButtons();renderDashboard()};
+
+// hide deleted master records everywhere
+const v10FilterOptionsBase=filterOptions;filterOptions=function(key){return v10FilterOptionsBase(key).filter(x=>{if(key==='person')return !state().people.find(p=>p.id===x.id)?.deleted;if(key==='organ')return !state().organs.find(p=>p.id===x.id)?.deleted;if(key==='type')return !state().settings.topics.find(p=>p.id===x.id)?.deleted;if(key==='status')return !state().settings.statuses.find(p=>p.id===x.id)?.deleted;if(key==='priority')return !state().settings.priorities.find(p=>p.id===x.id)?.deleted;return true})};
+
+// compact card: priority owns the side stripe; topic/status/person each use their own color
+card=function(x){const pd=v7PriorityDef(x.priority)||{name:priorityLabel(x.priority),color:'#607d8b'},sd=statusDef9(x.archived?'archived':x.status),td=topicDef(x.type),p=(x.people||[])[0]?personDef9(x.people[0].personId):null;const date=x.date?jFromISO(x.date):'';const extra=[date,x.time||'',x.projectId?'◫ '+lookupProjectName(x.projectId):'',x.stageId?'مرحله: '+stageName(x.projectId,x.stageId):''].filter(Boolean).join(' • ');return `<div class="card v9-card ${v9CardMode==='compact'?'compact-card':'full-card'} clickable" style="--item-color:${esc(pd.color||'#607d8b')}" data-item="${x.id}"><div class="topline"><div class="title">${esc(x.title)}</div><span class="v10-priority-chip" style="background:${esc(pd.color||'#607d8b')}18;color:${esc(pd.color||'#607d8b')}">${esc(pd.name||'')}</span>${x.workspace==='personal'?'<span class="v9-badge" style="background:#eef6ff;color:#2f6fab">شخصی</span>':''}</div><div class="v9-badges"><span class="v9-badge" style="background:${esc(td.color||'#607d8b')}18;color:${esc(td.color||'#607d8b')}"><span class="status-color" style="background:${esc(td.color||'#607d8b')}"></span>${esc(td.name)}</span><span class="v9-badge" style="background:${esc(sd.color||'#607d8b')}18;color:${esc(sd.color||'#607d8b')}"><span class="status-color" style="background:${esc(sd.color||'#607d8b')}"></span>${esc(sd.name||'')}</span>${p&&p.name?`<span class="v9-badge"><span class="person-dot" style="background:${esc(p.color||'#607d8b')}"></span>${esc(p.name)}</span>`:''}</div><div class="meta v9-extra">${esc(extra)}</div></div>`};
+
+// richer project detail/report while keeping activities with and without stages and every topic type
+openProjectDetail=function(id){const S=state(),p=S.projects.find(x=>x.id===id);if(!p)return;const rel=S.items.filter(x=>x.projectId===id),loose=rel.filter(x=>!x.stageId),today=isoToday(),done=rel.filter(x=>x.status==='done').length,open=rel.filter(x=>!x.archived&&!['done','cancelled'].includes(x.status)).length,over=rel.filter(x=>x.date&&x.date<today&&!x.archived&&!['done','cancelled'].includes(x.status)).length,total=rel.length,stages=p.stages||[],stageDone=stages.filter(s=>s.done).length,progress=total?Math.round(done/total*100):(stages.length?Math.round(stageDone/stages.length*100):0);detailTitle.textContent=p.name;detailBody.innerHTML=`<div class="card"><div class="meta">${esc(p.desc||'')}</div><div class="meta">${esc(statusLabel(p.status))}${p.start?' • شروع '+esc(p.start):''}${p.due?' • موعد '+esc(p.due):''}</div><div class="v10-project-kpis"><div class="v10-kpi"><b>${fa(total)}</b><span>کل فعالیت</span></div><div class="v10-kpi"><b>${fa(open)}</b><span>باز</span></div><div class="v10-kpi"><b>${fa(done)}</b><span>انجام‌شده</span></div><div class="v10-kpi"><b>${fa(over)}</b><span>معوق</span></div></div><div class="v10-progress-wrap"><div class="v10-progress-label"><span>پیشرفت</span><span>${fa(progress)}٪</span></div><div class="v10-progress"><i style="width:${progress}%"></i></div></div></div><div class="actions"><button id="editProject">ویرایش پروژه</button><button class="danger" id="deleteProject">حذف پروژه</button></div><div class="v10-project-section">فعالیت‌های بدون مرحله</div><div class="stage-add-types">${projectTopicButtons(id,'')}</div>${loose.length?loose.map(card).join(''):'<div class="empty">فعلاً فعالیت بدون مرحله‌ای نیست.</div>'}<div class="v10-project-section">مراحل پروژه <span class="meta">(${fa(stageDone)}/${fa(stages.length)})</span></div>${stages.map(s=>`<div class="card stage-card ${s.done?'done':''}"><div class="row"><div class="grow"><b>${s.done?'✓ ':''}${esc(s.name)}</b><div class="meta">${fa(rel.filter(x=>x.stageId===s.id).length)} فعالیت</div></div><button class="secondary" data-stage-toggle="${s.id}">${s.done?'بازگشایی':'تکمیل مرحله'}</button></div><div class="stage-add-types">${projectTopicButtons(id,s.id)}</div><div class="stage-items">${rel.filter(x=>x.stageId===s.id).map(card).join('')}</div></div>`).join('')||'<div class="empty">مرحله‌ای تعریف نشده است.</div>'}`;detailModal.classList.add('show');bindCards();editProject.onclick=()=>{detailModal.classList.remove('show');openProject(id)};deleteProject.onclick=()=>{v10DeleteProject(id,false);detailModal.classList.remove('show');renderAll()};document.querySelectorAll('[data-stage-toggle]').forEach(b=>b.onclick=()=>{const X=state(),pp=X.projects.find(x=>x.id===id),st=pp.stages.find(z=>z.id===b.dataset.stageToggle);st.done=!st.done;save(X);openProjectDetail(id);renderAll()});document.querySelectorAll('[data-padd-type]').forEach(b=>b.onclick=()=>{detailModal.classList.remove('show');openActivity(b.dataset.paddType);setTimeout(()=>{aProject.value=b.dataset.pid;updateStages(b.dataset.sid||'')},0)})};
+
+// backup version and safer defaults
+backupBtn.onclick=()=>{const payload={schemaVersion:10,exportedAt:now(),app:'دفتر من',data:state()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daftar-man-backup-v10-${isoToday()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+renderBaseData10();rebuildAddMenu();syncFilterButtons();renderAll();
+</script>
+
+</body>
+</html>
